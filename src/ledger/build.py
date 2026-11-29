@@ -448,7 +448,7 @@ def faq_page():
     return page("/faq/", "FAQ | Beiz Data & Accounting", "Straight answers about Beiz: what we do and don't do, AI and your data, prices, who does the work and how we work with your tax accountant.", body, faq_ld(M.FAQ))
 
 
-KEEP_ARTS = ['/insights/privacy-act-automated-decisions/', '/insights/check-bills-before-you-pay/']
+KEEP_ARTS = ['/insights/privacy-act-automated-decisions/', '/insights/check-bills-before-you-pay/', '/insights/ai-agents-and-xero/']
 ARTS = sorted([a for a in M.ARTICLES if a["path"] in KEEP_ARTS], key=lambda a: a["date"], reverse=True)
 
 
