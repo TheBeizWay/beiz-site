@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecting Claude or ChatGPT to Xero: seven controls before it can change anything | Beiz</title>
+<meta name="description" content="Xero&#x27;s own connectors are read-only. Its developer connector can create invoices, payments and journals, and leaves confirmation and logging to you. The controls to set first.">
+<link rel="canonical" href="https://beiz.com.au/insights/ai-agents-and-xero/">
+<meta property="og:title" content="Connecting Claude or ChatGPT to Xero: seven controls before it can change anything | Beiz">
+<meta property="og:description" content="Xero&#x27;s own connectors are read-only. Its developer connector can create invoices, payments and journals, and leaves confirmation and logging to you. The controls to set first.">
+<meta property="og:url" content="https://beiz.com.au/insights/ai-agents-and-xero/">
+<meta property="og:image" content="https://beiz.com.au/assets/og-card.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#13221B">
+<link rel="icon" href="/assets/brand/beiz-mark.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ledger/ledger.css?v=L42">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Beiz Data & Accounting Pty Ltd",
+"url":"https://beiz.com.au/","email":"hello@beiz.com.au","logo":"https://beiz.com.au/assets/brand/beiz-mark-512.png",
+"address":{"@type":"PostalAddress","addressLocality":"Canberra","addressRegion":"ACT","addressCountry":"AU"},
+"areaServed":"AU","sameAs":["https://www.linkedin.com/company/beiz-data-accounting/","https://github.com/TheBeizWay"],"taxID":"53 691 755 496",
+"description":"Finance workflows connected, reconciled and tested in the tools you already use, led by an Australian Chartered Accountant.",
+"founder":{"@type":"Person","name":"Purav Mehta","jobTitle":"Principal","sameAs":["https://www.linkedin.com/in/puravmehtaca/"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"Professional membership","name":"Chartered Accountant (CA) with a Certificate of Public Practice","recognizedBy":{"@type":"Organization","name":"Chartered Accountants Australia and New Zealand","url":"https://www.charteredaccountantsanz.com"}},{"@type":"EducationalOccupationalCredential","name":"Graduate of the Australian Institute of Company Directors (GAICD)","recognizedBy":{"@type":"Organization","name":"Australian Institute of Company Directors","url":"https://www.aicd.com.au"}}]}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top dk"><div class="wrap">
+<a class="brand bl" href="/" aria-label="Beiz Data &amp; Accounting, home"><img class="bmark" src="/assets/brand/beiz-mark.svg" alt="" width="40" height="40"><span class="bword">BEIZ<small>Data &amp; Accounting</small></span></a>
+<span class="cobrand"><img src="/assets/media/ca-logo.svg" alt="Chartered Accountants Australia and New Zealand" width="140" height="80"></span>
+<nav class="nav" aria-label="Main"><a href="/services/">Services</a><a href="/how-we-work/">How it works</a><a href="/about/">About</a><a href="/prices/">Fees</a><a class="m" href="/contact/">Contact</a></nav>
+<a class="btn" href="https://calendar.app.google/cNdbhY7JLJxroVfA8" target="_blank" rel="noopener">Book a 20-minute call</a>
+<button class="menu" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
+</div><div class="tmstrip"><div class="wrap">Trade mark of Chartered Accountants Australia and New Zealand and used with permission.</div></div></header>
+<main id="main">
+<header class="phead"><div class="wrap"><p class="crumb"><a href="/insights/">Insights</a></p><h1>Connecting Claude or ChatGPT to Xero: seven controls before it can change anything</h1><p class="lede">Xero's own connectors are read-only. Its developer connector can create invoices, payments and journals, and leaves confirmation and logging to you. The controls to set first.</p><p class="byline">By <a href="/about/">Purav Mehta</a>, Chartered Accountant · 30 November 2026 · 5 minute read</p></div></header>
+<section class="sec"><div class="wrap"><div class="lab">Article</div><div class="body prose"><p>There are now several ways to connect an AI assistant to Xero, and they carry very different risks. The controls below are what we set up before any agent touches a real organisation.</p>
+<h2>Two kinds of connection</h2>
+<p><strong>Xero's connectors for Claude and ChatGPT are read-only.</strong> Xero says Claude can't create, edit, approve, reconcile or pay in Xero through its connector. They're useful for questions about profit, cash and who owes you money, and they can't change your books.</p>
+<p><strong>Xero's Developer Remote MCP server can write.</strong> It's for people building their own agents, and its tools include creating and authorising invoices, creating payments, and creating and updating manual journals. Xero's FAQ says the version 1 tools don't ask the user to confirm before writing, and tells builders to have the agent confirm first. It also says only the API calls are logged in the Developer Portal, not the tool calls or prompts behind them.</p>
+<p>Third-party connectors and community servers sit somewhere in between, depending on how they're built. With those, your data also passes through another company's systems.</p>
+<h2>Seven controls</h2>
+<ol><li><strong>Start read-only.</strong> Use a read-only connection until the agent has earned more. Most of the value at the start is in questions, summaries and exception lists, which need no write access.</li>
+<li><strong>Grant the narrowest scopes.</strong> Each Xero tool needs its own permission. An agent that drafts bills doesn't need payments or manual journals, so don't approve them.</li>
+<li><strong>Put the confirmation in the agent.</strong> If the server won't ask before it writes, the agent must. Anything that creates, authorises or voids a record waits for a named person to approve it.</li>
+<li><strong>Keep your own log.</strong> Record what the agent was asked, which tool it called, with what values, and who approved it. Xero's log shows that a call happened. It doesn't show why.</li>
+<li><strong>Rules before the model for bills.</strong> Let a bill post on its own only when fixed rules pass: a known supplier, a matching ABN, a GST treatment that's clear, and no possible duplicate. Everything else goes to a queue with the source document attached, for a person to decide.</li>
+<li><strong>Measure corrections.</strong> Count how often a person changes something the agent posted. Agree in writing the level at which it can take on more work, and the level at which it goes back to read-only.</li>
+<li><strong>Know where the data goes.</strong> List every service in the chain and where it processes data. Xero's developer terms bar using data from its API to train AI models, and passing it to a third party without the user's consent. If your business is covered by the Privacy Act, personal information sent overseas brings its own obligations.</li></ol>
+<h2>What this doesn't cover</h2>
+<p>None of this makes an agent right about tax. GST coding and BAS still belong to your registered tax or BAS agent, and an agent's coding is a draft for them to check.</p>
+<p>If you want this set up in your own Xero, the <a href="/services/">system-to-ledger exception review</a> takes one workflow, such as bill intake, and scopes the controls with a fixed price. You can also try the <a href="/bill-check/">free bill check</a> on your own bills first.</p><p class="note">General information only, not legal or tax advice. Sources, checked 30 November 2026: Xero, <a href="https://central.xero.com/0/article/Connect-Xero-using-the-Xero-connector-in-Claude" rel="noopener">Connect Xero to Claude</a>; Xero Developer, <a href="https://developer.xero.com/documentation/guides/remote-mcp/overview/" rel="noopener">Developer Remote MCP overview</a> and <a href="https://developer.xero.com/faq/remote-mcp" rel="noopener">Remote MCP FAQs</a>; <a href="https://developer.xero.com/xero-developer-platform-terms-conditions" rel="noopener">Xero Developer Platform Terms and Conditions</a>; Office of the Australian Information Commissioner, <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information" rel="noopener">APP 8 guidelines</a>.</p></div></div></section>
+<section class="sec dark"><div class="wrap"><div class="lab">Next step</div><div class="body"><h2>Want this set up in your business?</h2><p class="intro">Write a few lines about your setup. You'll get a written reply by the next business day. If we're not the right fit, we'll say so.</p><div class="acts"><a class="btn" href="/contact/?topic=System-to-ledger%20exception%20review#form">Start in writing</a><a class="btn line" href="/contact/?topic=Fit%20conversation%20%28free%29#form">Book a 20-minute call</a></div></div></div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+<div class="grid">
+<div>
+<p><b>Beiz Data &amp; Accounting</b><br>Finance workflows connected, reconciled and tested in the tools you already use. Led by an Australian Chartered Accountant. Canberra, working Australia-wide.</p>
+<p><a href="mailto:hello@beiz.com.au">hello@beiz.com.au</a></p>
+<div class="ca"><img src="/assets/media/ca-logo-reversed.png" alt="Chartered Accountants Australia and New Zealand" width="140" height="80" ></div>
+</div>
+<div><h4>Work with us</h4><ul>
+<li><a href="/services/">Services</a></li><li><a href="/aml-ctf-accounting-firms/">AML/CTF for accounting firms</a></li><li><a href="/how-we-work/">How it works</a></li><li><a href="/prices/">Fees</a></li><li><a href="/bill-check/">Free bill check</a></li><li><a href="/supplier-statement-check/">Free statement check</a></li></ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/card/">Digital card</a></li><li><a href="https://www.linkedin.com/company/beiz-data-accounting/" rel="noopener">LinkedIn</a></li></ul></div>
+</div>
+<div class="legal">
+<p>Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Not registered for GST &middot; Canberra, ACT</p>
+<p>Liability limited by a scheme approved under Professional Standards Legislation. Professional indemnity insurance held with Chubb.</p>
+<p>Trade mark of Chartered Accountants Australia and New Zealand and used with permission.</p>
+<p>&copy; <span data-yr>2026</span> Beiz Data &amp; Accounting Pty Ltd</p>
+</div>
+</div></footer>
+<script src="/assets/ledger/ledger.js?v=L42" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Connecting Claude or ChatGPT to Xero: seven controls before it can change anything", "description": "Xero's own connectors are read-only. Its developer connector can create invoices, payments and journals, and leaves confirmation and logging to you. The controls to set first.", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Purav Mehta", "url": "https://beiz.com.au/about/"}, "publisher": {"@type": "Organization", "name": "Beiz Data & Accounting Pty Ltd", "url": "https://beiz.com.au/"}, "mainEntityOfPage": "https://beiz.com.au/insights/ai-agents-and-xero/"}</script>
+</body>
+</html>

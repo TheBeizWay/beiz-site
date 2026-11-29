@@ -17,6 +17,7 @@ Beiz does not provide tax returns, BAS or GST lodgements, tax or BAS agent servi
 - [Free bill check](https://beiz.com.au/bill-check/): runs in the browser, nothing uploaded
 - [AML/CTF Tranche 2 for accounting firms](https://beiz.com.au/aml-ctf-accounting-firms/): which services are caught, dates, duties, AUSTRAC sources
 - [FAQ](https://beiz.com.au/faq/)
+- [Connecting Claude or ChatGPT to Xero: seven controls](https://beiz.com.au/insights/ai-agents-and-xero/): read-only versus write connections, scopes, confirmation, logging, rules-first bill posting, Xero and OAIC sources
 - [Privacy Act automated decisions from 10 December 2026](https://beiz.com.au/insights/privacy-act-automated-decisions/)
 - [Five checks to run on every supplier bill](https://beiz.com.au/insights/check-bills-before-you-pay/)
 - [About](https://beiz.com.au/about/)
