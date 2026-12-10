@@ -261,6 +261,7 @@ AML_COSTS = [
 AML_NOT = ("We don't act as your AML/CTF compliance officer, write the legal wording of your program or decide whether to report. "
            "Program wording stays with your adviser or lawyer; we hand them the facts. This page is general information, not legal advice.")
 AML_FAQ = [
+    ("Can we connect Claude or ChatGPT to Xero safely?", "Xero's own connectors for Claude and ChatGPT are read-only, so they can answer questions but can't change your books. Agents that can write to Xero need controls you set yourself: the narrowest permissions, a person approving anything that creates or changes a record, and your own log of what the agent was asked and did. We set those up, tested on your past records, before anything goes live. <a href=\"/insights/ai-agents-and-xero/\">Seven controls to set first</a>."),
     ("We only do tax returns, BAS and bookkeeping. Are we caught?", "Probably not, on those services alone. It turns on what you do, not on being an accountant. If you provide any of the services listed above, even occasionally, check them with AUSTRAC's guidance or your adviser."),
     ("Can an AI agent be our AML/CTF compliance officer?", "No. The compliance officer has to be a fit and proper person. The agent prepares the checks; your officer makes the decisions and signs off."),
     ("What about clients we had before 1 July 2026?", "AUSTRAC's summary says you generally only need to do due diligence on existing clients when a suspicious matter report is due or their risk changes significantly to medium or high."),
@@ -446,6 +447,27 @@ INDUSTRIES = [
 # ---------------------------------------------------------------- insights
 INSIGHTS_LEDE = "Plain-English notes on cash, controls, data and AI for Australian businesses. General information, not advice."
 ARTICLES = [
+    {"path": "/insights/ai-agents-and-xero/", "date": "2026-11-30", "shown": "30 November 2026", "mins": 5,
+     "title": "Connecting Claude or ChatGPT to Xero: seven controls before it can change anything",
+     "desc": "Xero's own connectors are read-only. Its developer connector can create invoices, payments and journals, and leaves confirmation and logging to you. The controls to set first.",
+     "body": """<p>There are now several ways to connect an AI assistant to Xero, and they carry very different risks. The controls below are what we set up before any agent touches a real organisation.</p>
+<h2>Two kinds of connection</h2>
+<p><strong>Xero's connectors for Claude and ChatGPT are read-only.</strong> Xero says Claude can't create, edit, approve, reconcile or pay in Xero through its connector. They're useful for questions about profit, cash and who owes you money, and they can't change your books.</p>
+<p><strong>Xero's Developer Remote MCP server can write.</strong> It's for people building their own agents, and its tools include creating and authorising invoices, creating payments, and creating and updating manual journals. Xero's FAQ says the version 1 tools don't ask the user to confirm before writing, and tells builders to have the agent confirm first. It also says only the API calls are logged in the Developer Portal, not the tool calls or prompts behind them.</p>
+<p>Third-party connectors and community servers sit somewhere in between, depending on how they're built. With those, your data also passes through another company's systems.</p>
+<h2>Seven controls</h2>
+<ol><li><strong>Start read-only.</strong> Use a read-only connection until the agent has earned more. Most of the value at the start is in questions, summaries and exception lists, which need no write access.</li>
+<li><strong>Grant the narrowest scopes.</strong> Each Xero tool needs its own permission. An agent that drafts bills doesn't need payments or manual journals, so don't approve them.</li>
+<li><strong>Put the confirmation in the agent.</strong> If the server won't ask before it writes, the agent must. Anything that creates, authorises or voids a record waits for a named person to approve it.</li>
+<li><strong>Keep your own log.</strong> Record what the agent was asked, which tool it called, with what values, and who approved it. Xero's log shows that a call happened. It doesn't show why.</li>
+<li><strong>Rules before the model for bills.</strong> Let a bill post on its own only when fixed rules pass: a known supplier, a matching ABN, a GST treatment that's clear, and no possible duplicate. Everything else goes to a queue with the source document attached, for a person to decide.</li>
+<li><strong>Measure corrections.</strong> Count how often a person changes something the agent posted. Agree in writing the level at which it can take on more work, and the level at which it goes back to read-only.</li>
+<li><strong>Know where the data goes.</strong> List every service in the chain and where it processes data. Xero's developer terms bar using data from its API to train AI models, and passing it to a third party without the user's consent. If your business is covered by the Privacy Act, personal information sent overseas brings its own obligations.</li></ol>
+<h2>What this doesn't cover</h2>
+<p>None of this makes an agent right about tax. GST coding and BAS still belong to your registered tax or BAS agent, and an agent's coding is a draft for them to check.</p>
+<p>If you want this set up in your own Xero, the <a href="/services/">system-to-ledger exception review</a> takes one workflow, such as bill intake, and scopes the controls with a fixed price. You can also try the <a href="/bill-check/">free bill check</a> on your own bills first.</p>""",
+     "sources": 'General information only, not legal or tax advice. Sources, checked 30 November 2026: Xero, <a href="https://central.xero.com/0/article/Connect-Xero-using-the-Xero-connector-in-Claude" rel="noopener">Connect Xero to Claude</a>; Xero Developer, <a href="https://developer.xero.com/documentation/guides/remote-mcp/overview/" rel="noopener">Developer Remote MCP overview</a> and <a href="https://developer.xero.com/faq/remote-mcp" rel="noopener">Remote MCP FAQs</a>; <a href="https://developer.xero.com/xero-developer-platform-terms-conditions" rel="noopener">Xero Developer Platform Terms and Conditions</a>; Office of the Australian Information Commissioner, <a href="https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information" rel="noopener">APP 8 guidelines</a>.',
+     "topic": "System-to-ledger exception review"},
     {"path": "/insights/privacy-act-automated-decisions/", "date": "2026-10-06", "shown": "Updated 6 October 2026", "mins": 5,
      "title": "Privacy Act automated decisions from 10 December 2026: a plain-English guide",
      "desc": "What the new automated-decision rule means for Australian businesses, the OAIC's three-part test, who it applies to, and five things to do now.",
