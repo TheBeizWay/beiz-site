@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Controls Lab — Beiz Data & Accounting</title>
+  <meta name="description" content="Zero-upload client-side AI governance diagnostic, printable Board Risk Brief generator, Bill Check, and Leave Cover tools." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body class="antialiased selection:bg-slate-200 selection:text-slate-900">
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-rule">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="/" class="leading-tight">
+          <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
+          <span class="text-[11px] uppercase tracking-[0.14em] text-muted block mt-0.5">Canberra &middot; Australia</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
+          <a href="/" class="hover:text-navy transition-colors">Home</a>
+          <a href="/services/" class="hover:text-navy transition-colors">Practice</a>
+          <a href="/lab/" class="nav-active">Controls Lab</a>
+          <a href="/workshops/" class="hover:text-navy transition-colors">Workshops</a>
+          <a href="/about/" class="hover:text-navy transition-colors">Principal</a>
+          <a href="/contact/" class="px-4 py-2 bg-navy hover:bg-navy-hover text-white text-xs uppercase tracking-[0.12em] font-medium transition-colors">Enquire</a>
+        </nav>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden p-2 text-navy hover:bg-stone-200/60 rounded">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /><path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-rule bg-[#FAF9F6] px-6 py-4 space-y-3 text-sm">
+      <a href="/" class="block text-muted hover:text-navy">Home</a>
+      <a href="/services/" class="block text-muted hover:text-navy">Practice &amp; Managed Pods</a>
+      <a href="/lab/" class="block text-muted hover:text-navy">Private Controls Lab</a>
+      <a href="/workshops/" class="block text-muted hover:text-navy">Executive Workshops</a>
+      <a href="/about/" class="block text-muted hover:text-navy">Principal &amp; Independence</a>
+      <a href="/contact/" class="block pt-2 text-navy font-medium">Request a Private Discussion &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-10 border-b border-rule no-print">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.16em] text-muted font-medium">Private Controls Lab &middot; Zero-Upload Client-Side Execution</p>
+          <h1 class="font-editorial text-4xl sm:text-5xl text-navy mt-4 leading-[1.1]">
+            60-Second Board AI &amp; Controls Diagnostic
+          </h1>
+          <p class="text-base text-muted leading-relaxed mt-4 max-w-2xl">
+            Assess your organisation's readiness across Australian Privacy Act APP 1.7–1.9 (commenced 10 December 2026), Copilot data controls, and payment segregation—then print a clean 1-page Board Risk Brief.
+          </p>
+        </div>
+        <div class="border border-rule bg-paper-alt px-4 py-3 text-xs text-muted max-w-xs">
+          <span class="font-semibold text-navy uppercase tracking-[0.1em] block">AI &amp; Privacy Notice</span>
+          Runs 100% locally in your browser. Zero answers are stored, logged, or transmitted unless you explicitly carry them into a confidential enquiry.
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-6 sm:px-8 py-12 border-b border-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-5 no-print">
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
+            <p class="text-sm font-medium text-navy">1. Privacy Act APP 1.7–1.9 Automated Decision-Making</p>
+            <p class="text-xs text-muted mt-1">Have you documented and disclosed all automated systems affecting customers, credit, or staff?</p>
+            <div class="flex gap-2 mt-3">
+              <button type="button" data-q="q1" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Not Yet</button>
+              <button type="button" data-q="q1" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">In Progress</button>
+              <button type="button" data-q="q1" data-val="2" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Documented</button>
+            </div>
+          </div>
+
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
+            <p class="text-sm font-medium text-navy">2. Microsoft Copilot &amp; Shadow AI Guardrails</p>
+            <p class="text-xs text-muted mt-1">Are technical DLP rules and written policies preventing client financial data from entering public LLMs?</p>
+            <div class="flex gap-2 mt-3">
+              <button type="button" data-q="q2" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">No Controls</button>
+              <button type="button" data-q="q2" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Policy Only</button>
+              <button type="button" data-q="q2" data-val="2" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Enforced</button>
+            </div>
+          </div>
+
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
+            <p class="text-sm font-medium text-navy">3. Supplier Masterfile &amp; Payment Segregation</p>
+            <p class="text-xs text-muted mt-1">Are bank-detail edits independently verified before any payment batch is released?</p>
+            <div class="flex gap-2 mt-3">
+              <button type="button" data-q="q3" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Informal</button>
+              <button type="button" data-q="q3" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Manual Check</button>
+              <button type="button" data-q="q3" data-val="2" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Dual Control</button>
+            </div>
+          </div>
+
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
+            <p class="text-sm font-medium text-navy">4. Month-End Close &amp; Exception Trail</p>
+            <p class="text-xs text-muted mt-1">Does your finance team close within 5 business days with a complete reconciliation working-paper trail?</p>
+            <div class="flex gap-2 mt-3">
+              <button type="button" data-q="q4" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">8+ Days</button>
+              <button type="button" data-q="q4" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">5–7 Days</button>
+              <button type="button" data-q="q4" data-val="2" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">&le; 4 Days</button>
+            </div>
+          </div>
+
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
+            <p class="text-sm font-medium text-navy">5. Offshore &amp; Third-Party Governance (APP 8)</p>
+            <p class="text-xs text-muted mt-1">Is external or offshore finance support governed by APP 8 accountability and onshore CA review?</p>
+            <div class="flex gap-2 mt-3">
+              <button type="button" data-q="q5" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Unreviewed</button>
+              <button type="button" data-q="q5" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Partial</button>
+              <button type="button" data-q="q5" data-val="2" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Governed</button>
+            </div>
+          </div>
+
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
+            <p class="text-sm font-medium text-navy">6. Board AI &amp; Cyber Risk Reporting</p>
+            <p class="text-xs text-muted mt-1">Does your board receive a quarterly AI/controls risk register and incident readiness briefing?</p>
+            <div class="flex gap-2 mt-3">
+              <button type="button" data-q="q6" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">None</button>
+              <button type="button" data-q="q6" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Ad Hoc</button>
+              <button type="button" data-q="q6" data-val="2" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Quarterly</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="boardBriefCard" class="lg:col-span-6 bg-white border-2 border-[#13294B] p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4 border-b border-rule pb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.16em] text-muted font-semibold">Beiz Data &amp; Accounting &middot; Executive Output</p>
+              <h2 class="font-editorial text-2xl text-navy mt-1">Board Controls &amp; AI Risk Brief</h2>
+            </div>
+            <span id="diagTierBadge" class="px-2.5 py-1 text-[11px] uppercase tracking-[0.1em] font-semibold bg-paper-alt text-navy border border-rule whitespace-nowrap"></span>
+          </div>
+
+          <p id="diagScoreLabel" class="text-xs uppercase tracking-[0.14em] font-semibold text-accent mt-5"></p>
+          <p id="diagSummaryText" class="text-sm text-muted leading-relaxed mt-2"></p>
+
+          <div class="mt-6 pt-5 border-t border-rule">
+            <h3 class="text-xs uppercase tracking-[0.14em] font-semibold text-navy">Priority Control Gaps Identified</h3>
+            <ul id="diagGapsList" class="mt-3 space-y-3"></ul>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-rule">
+            <h3 class="text-xs uppercase tracking-[0.14em] font-semibold text-navy">Recommended 30-60-90 Day Architecture</h3>
+            <ul id="diagRoadmap" class="mt-3 space-y-2 text-xs text-muted leading-relaxed"></ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-rule flex flex-wrap gap-3 no-print">
+            <button id="printBriefBtn" type="button" class="px-4 py-2.5 border border-[#13294B] text-navy hover:bg-paper-alt text-xs uppercase tracking-[0.12em] font-medium cursor-pointer transition-colors">
+              Print / Save PDF Brief
+            </button>
+            <button id="carryBriefBtn" type="button" class="px-4 py-2.5 bg-navy hover:bg-navy-hover text-white text-xs uppercase tracking-[0.12em] font-medium cursor-pointer transition-colors">
+              Discuss Gaps Privately &rarr;
+            </button>
+          </div>
+          <p class="text-[11px] text-muted mt-4">Prepared via Beiz Data &amp; Accounting Pty Ltd (ABN 53 691 755 496). General governance diagnostic only; does not constitute legal, tax, or statutory audit advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-6 sm:px-8 py-14 no-print">
+      <p class="text-xs uppercase tracking-[0.16em] text-muted font-medium">Additional Live Client-Side Utilities</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <a href="https://beiz.com.au/bill-check/" target="_blank" rel="noopener noreferrer" class="block border border-rule bg-[#FAF9F6] hover:border-[#13294B] p-6 transition-colors">
+          <span class="text-[11px] uppercase tracking-[0.14em] text-accent font-semibold">Live Tool &middot; Zero Upload</span>
+          <h3 class="font-editorial text-2xl text-navy mt-1">Bill Check for Xero, MYOB &amp; QuickBooks &rarr;</h3>
+          <p class="text-sm text-muted mt-2">Detect duplicate bills, GST anomalies, and supplier bank-detail risks directly in your browser.</p>
+        </a>
+        <a href="https://beiz.com.au/leave-cover/" target="_blank" rel="noopener noreferrer" class="block border border-rule bg-[#FAF9F6] hover:border-[#13294B] p-6 transition-colors">
+          <span class="text-[11px] uppercase tracking-[0.14em] text-accent font-semibold">Live Tool &middot; Continuity</span>
+          <h3 class="font-editorial text-2xl text-navy mt-1">Finance Leave Cover Playbook &rarr;</h3>
+          <p class="text-sm text-muted mt-2">Structured handover and continuity controls for finance leaders preparing for planned or unplanned leave.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#FAF9F6] border-t border-rule py-10 text-xs text-muted">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p>&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; Canberra, ACT</p>
+      <div class="flex flex-wrap gap-6">
+        <a href="/lab/" class="hover:text-navy transition-colors">Controls Lab</a>
+        <a href="https://beiz.com.au/bill-check/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">Bill Check</a>
+        <a href="https://beiz.com.au/leave-cover/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">Leave Cover</a>
+        <a href="https://www.linkedin.com/in/puravmehtaca/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

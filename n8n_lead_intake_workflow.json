@@ -1,0 +1,73 @@
+{
+  "name": "Beiz.com.au Confidential Lead Intake & Briefing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "beiz-confidential-intake",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Beiz Website Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || $input.first().json;\nreturn [{ json: {\n  subject: `Beiz Scoping Brief: ${b.org || b.name || 'New Executive Enquiry'}`,\n  summary: `Name: ${b.name}\\nRole: ${b.role}\\nOrg: ${b.org}\\nEmail: ${b.email}\\nFocus: ${b.topic}\\n\\nBrief:\\n${b.notes}`,\n  submittedAt: b.submittedAt || new Date().toISOString(),\n  email: b.email,\n  org: b.org\n}}];"
+      },
+      "id": "format-node",
+      "name": "Format Executive Dossier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "purav.mehta90@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.summary }}"
+      },
+      "id": "gmail-node",
+      "name": "Notify Purav (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Beiz Website Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Executive Dossier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Executive Dossier": {
+      "main": [
+        [
+          {
+            "node": "Notify Purav (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
