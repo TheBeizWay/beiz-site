@@ -3,8 +3,48 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beiz Data & Accounting — Financial Controls, Executive Reporting & Governed AI</title>
-  <meta name="description" content="Principal-led Chartered Accounting, managed finance pods, and governed AI advisory for Australian fintechs, private groups, and accounting firms." />
+  <title>Beiz Data & Accounting | AI-Native Chartered Accounting & Controls Firm</title>
+  <meta name="description" content="AI-native Chartered Accounting firm delivering managed finance pods, faster month-end closes, payment fraud controls, and governed AI for growing Australian organisations." />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://beiz.com.au/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Beiz Data &amp; Accounting" />
+  <meta property="og:title" content="Beiz Data & Accounting | AI-Native Chartered Accounting & Controls Firm" />
+  <meta property="og:description" content="AI-native Chartered Accounting firm delivering managed finance pods, faster month-end closes, payment fraud controls, and governed AI for growing Australian organisations." />
+  <meta property="og:url" content="https://beiz.com.au/" />
+  <meta property="og:image" content="https://beiz.com.au/assets/og-card.png" />
+  <meta property="og:locale" content="en_AU" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Beiz Data & Accounting | AI-Native Chartered Accounting & Controls Firm" />
+  <meta name="twitter:description" content="AI-native Chartered Accounting firm delivering managed finance pods, faster month-end closes, payment fraud controls, and governed AI for growing Australian organisations." />
+  <meta name="twitter:image" content="https://beiz.com.au/assets/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "name": "Beiz Data & Accounting Pty Ltd",
+    "url": "https://beiz.com.au/",
+    "logo": "https://beiz.com.au/assets/brand/beiz-mark.svg",
+    "image": "https://beiz.com.au/assets/og-card.png",
+    "description": "AI-native Chartered Accounting firm delivering managed finance pods, faster month-end closes, payment fraud controls, and governed AI for growing Australian organisations.",
+    "areaServed": "Australia",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Canberra",
+      "addressRegion": "ACT",
+      "addressCountry": "AU"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Purav Mehta",
+      "jobTitle": "Principal, Chartered Accountant (CA ANZ, CPP) & GAICD",
+      "sameAs": "https://www.linkedin.com/in/puravmehtaca/"
+    },
+    "telephone": "+61433029542",
+    "email": "purav.mehta90@gmail.com"
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,162 +52,209 @@
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body class="antialiased selection:bg-slate-200 selection:text-slate-900">
-  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-rule">
-    <div class="max-w-5xl mx-auto px-6 sm:px-8">
+  <header class="sticky top-0 z-40 bg-[#F8F7F3]/95 backdrop-blur border-b border-rule">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
       <div class="flex items-center justify-between h-20">
-        <a href="/" class="leading-tight">
-          <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
-          <span class="text-[11px] uppercase tracking-[0.14em] text-muted block mt-0.5">Canberra &middot; Australia</span>
+        <a href="/" class="flex items-center gap-3 leading-tight">
+          <img src="/assets/brand/beiz-mark.svg" alt="Beiz mark" class="h-8 w-8 object-contain" />
+          <div>
+            <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
+            <span class="text-[10px] uppercase tracking-[0.16em] text-muted block mt-0.5">Canberra &middot; Australia</span>
+          </div>
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
           <a href="/" class="nav-active">Home</a>
-          <a href="/services/" class="hover:text-navy transition-colors">Practice</a>
+          <a href="/services/" class="hover:text-navy transition-colors">Services</a>
           <a href="/lab/" class="hover:text-navy transition-colors">Controls Lab</a>
           <a href="/workshops/" class="hover:text-navy transition-colors">Workshops</a>
           <a href="/about/" class="hover:text-navy transition-colors">Principal</a>
-          <a href="/contact/" class="px-4 py-2 bg-navy hover:bg-navy-hover text-white text-xs uppercase tracking-[0.12em] font-medium transition-colors">Enquire</a>
+          <a href="/contact/" class="px-4 py-2 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.12em] font-medium transition-colors">Enquire</a>
         </nav>
         <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden p-2 text-navy hover:bg-stone-200/60 rounded">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /><path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-rule bg-[#FAF9F6] px-6 py-4 space-y-3 text-sm">
+    <div id="mobileMenu" class="hidden md:hidden border-t border-rule bg-[#F8F7F3] px-6 py-4 space-y-3 text-sm">
       <a href="/" class="block text-muted hover:text-navy">Home</a>
-      <a href="/services/" class="block text-muted hover:text-navy">Practice &amp; Managed Pods</a>
-      <a href="/lab/" class="block text-muted hover:text-navy">Private Controls Lab</a>
+      <a href="/services/" class="block text-muted hover:text-navy">Services &amp; Managed Pods</a>
+      <a href="/lab/" class="block text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
       <a href="/workshops/" class="block text-muted hover:text-navy">Executive Workshops</a>
       <a href="/about/" class="block text-muted hover:text-navy">Principal &amp; Independence</a>
-      <a href="/contact/" class="block pt-2 text-navy font-medium">Request a Private Discussion &rarr;</a>
+      <a href="/contact/" class="block pt-2 text-navy font-medium">Book a Scoping Call &rarr;</a>
     </div>
   </header>
 
   <main>
 
-    <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20 border-b border-rule">
-      <p class="text-xs uppercase tracking-[0.16em] text-muted font-medium">Chartered Accounting &middot; Data Architecture &middot; Technology Governance</p>
-      <h1 class="font-editorial text-4xl sm:text-6xl leading-[1.08] tracking-tight text-navy mt-5 max-w-4xl">
-        Financial controls, executive reporting and governed AI—built and signed off by a Chartered Accountant.
-      </h1>
-      <p class="text-base sm:text-lg text-muted leading-relaxed mt-6 max-w-2xl">
-        We advise managing partners, chief financial officers, and fintech leaders who need reliable numbers, disciplined automation, and board-grade governance around artificial intelligence and data risk—without Big Four overhead.
-      </p>
-      <div class="mt-9 flex flex-wrap items-center gap-6">
-        <a href="/contact/" class="px-6 py-3.5 bg-navy hover:bg-navy-hover text-white text-xs uppercase tracking-[0.14em] font-medium transition-colors">
-          Request a Private Discussion
-        </a>
-        <a href="/lab/" class="text-sm font-medium text-navy border-b border-navy/40 hover:border-navy pb-0.5 transition-colors">
-          Run the 60-Second Controls Diagnostic &rarr;
-        </a>
-        <a href="/services/" class="text-sm text-muted hover:text-navy transition-colors">
-          Explore Managed Pods
-        </a>
-      </div>
+    <section class="max-w-6xl mx-auto px-6 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-7 pt-2">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-brass font-semibold">AI-Native Chartered Accounting &middot; Controls &middot; Managed Pods</p>
+          <h1 class="font-editorial text-4xl sm:text-[52px] leading-[1.06] tracking-tight text-navy mt-5">
+            Faster closes, clean controls, and governed AI. Delivered by an AI-native Chartered Accounting firm.
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed mt-6 max-w-2xl">
+            We make finance leaders' lives easier. Instead of spending four months recruiting a $200k systems manager or risking ungoverned AI, growing Australian businesses plug directly into our managed finance pods, deterministic fraud controls, and Chartered Accountant sign-off.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="/contact/" class="px-6 py-3.5 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.14em] font-medium transition-colors">
+              Book a 20-Minute Scoping Call
+            </a>
+            <a href="/lab/" class="px-5 py-3.5 border border-[#0F1E36]/35 hover:border-[#0F1E36] text-navy text-xs uppercase tracking-[0.14em] font-medium transition-colors">
+              Test Live AI &amp; Fraud Simulator &rarr;
+            </a>
+          </div>
+          <div class="mt-10 pt-7 border-t border-rule flex flex-wrap items-center gap-x-8 gap-y-4">
+            <img src="/assets/media/ca-logo.svg" alt="Chartered Accountants Australia and New Zealand" class="h-10 w-auto object-contain" />
+            <div class="text-xs text-muted leading-snug">
+              <span class="block font-semibold text-navy uppercase tracking-[0.1em]">Chartered Accountants ANZ Practice (CPP) &amp; GAICD Led</span>
+              <span>Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496</span>
+            </div>
+          </div>
+        </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 pt-10 border-t border-rule">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-navy">Principal Credentials</p>
-          <p class="text-sm text-muted leading-relaxed mt-2">Chartered Accountant (CA ANZ, Certificate of Public Practice) and GAICD.</p>
-        </div>
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-navy">Regulatory Alignment</p>
-          <p class="text-sm text-muted leading-relaxed mt-2">Built for Australian Privacy Act APP 1.7–1.9 (Dec 2026), APP 8, and AML/CTF readiness.</p>
-        </div>
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-navy">Assurance &amp; Cover</p>
-          <p class="text-sm text-muted leading-relaxed mt-2">Private-sector practice carrying Chubb Professional Indemnity including Cyber &amp; Privacy Liability.</p>
+        <div class="lg:col-span-5">
+          <div class="bg-navy text-white p-7 sm:p-8 border border-[#1E3354]">
+            <div class="flex items-center justify-between border-b border-white/15 pb-5">
+              <span class="text-[10px] uppercase tracking-[0.18em] text-stone-300 font-semibold">Commercial Engagement Model</span>
+              <img src="/assets/media/ca-logo-reversed.png" alt="Chartered Accountant ANZ" class="h-8 w-auto object-contain opacity-95" />
+            </div>
+
+            <div class="mt-6 space-y-4">
+              <div class="border-l-2 border-[#C8B08A] pl-4">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-[#C8B08A] font-semibold">01. Entry Diagnostic (2 Weeks)</p>
+                <p class="text-sm text-stone-100 mt-0.5">Parallel month-end close, payment fraud check, and Privacy Act APP 1.7 to 1.9 gap map.</p>
+              </div>
+              <div class="border-l-2 border-white/30 pl-4">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-stone-300 font-semibold">02. Managed Finance Pod (Monthly)</p>
+                <p class="text-sm text-stone-100 mt-0.5">Dedicated specialist bench + onshore CA/GAICD review. Target 3 to 4 day close.</p>
+              </div>
+              <div class="border-l-2 border-white/30 pl-4">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-stone-300 font-semibold">03. Executive Briefings (Half-Day)</p>
+                <p class="text-sm text-stone-100 mt-0.5">Board and partner workshops on Copilot controls, cyber hygiene, and AI policy.</p>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs">
+              <span class="text-stone-300">Chubb PI + Cyber Cover</span>
+              <a href="/services/" class="text-white font-semibold uppercase tracking-[0.12em] hover:underline">Inspect Services &rarr;</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="max-w-5xl mx-auto px-6 sm:px-8 py-16 sm:py-20 border-b border-rule">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div class="lg:col-span-4">
-          <p class="text-xs uppercase tracking-[0.16em] text-muted font-medium">The Executive Reality</p>
-          <h2 class="font-editorial text-3xl text-navy mt-3 leading-snug">Why growing finance teams stall between $5M and $50M.</h2>
+    <section class="max-w-6xl mx-auto px-6 sm:px-8 py-16 sm:py-20 border-b border-rule">
+      <div class="max-w-3xl">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-brass font-semibold">Services &middot; How We Make Your Life Easier</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-navy mt-2 leading-tight">Four concrete ways Beiz removes finance bottlenecks and AI risk.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+        <div class="bg-white border border-rule p-7">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">Service 01 &middot; Retained Execution</p>
+          <h3 class="font-editorial text-2xl text-navy mt-2">Managed Finance &amp; Controls Pod</h3>
+          <p class="text-sm text-muted leading-relaxed mt-3"><strong class="text-navy">How it helps:</strong> Stops your CFO and directors wasting days chasing reconciliations and broken spreadsheets. Our vetted specialist pod runs weekly hygiene and month-end assembly under APP 8 controls, while our Principal CA signs off exceptions and board packs.</p>
+          <p class="text-xs text-navy font-medium mt-4 pt-3 border-t border-rule">Outcome: Month-end close cut toward 3 to 4 business days with zero recruitment lag.</p>
         </div>
-        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
-          <div class="border-t border-rule pt-5">
-            <h3 class="font-editorial text-xl text-navy">Month-End Drag &amp; Spreadsheet Risk</h3>
-            <p class="text-sm text-muted leading-relaxed mt-2">Leadership waits eight to ten days for board numbers assembled through fragile exports, while recruitment for senior hybrid talent takes four months.</p>
-          </div>
-          <div class="border-t border-rule pt-5">
-            <h3 class="font-editorial text-xl text-navy">Ungoverned AI &amp; Privacy Exposure</h3>
-            <p class="text-sm text-muted leading-relaxed mt-2">Teams are already deploying Microsoft Copilot and AI tools—often without Privacy Act APP 1.7–1.9 disclosures, data-loss guardrails, or board oversight.</p>
-          </div>
-          <div class="border-t border-rule pt-5">
-            <h3 class="font-editorial text-xl text-navy">Offshore Delivery Without Accountability</h3>
-            <p class="text-sm text-muted leading-relaxed mt-2">Pure offshore staffing saves salary on paper but breaks down without Australian CA review, documented SOPs, and APP 8 cross-border governance.</p>
-          </div>
-          <div class="border-t border-rule pt-5">
-            <h3 class="font-editorial text-xl text-navy">The Boutique Alternative</h3>
-            <p class="text-sm text-muted leading-relaxed mt-2">Principal-led Managed Pods combine Australian CA/GAICD sign-off with a dedicated specialist bench—delivering immediate control continuity at a fraction of multi-hire overhead.</p>
-          </div>
+
+        <div class="bg-white border border-rule p-7">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">Service 02 &middot; AI Governance &amp; Build</p>
+          <h3 class="font-editorial text-2xl text-navy mt-2">Governed Copilot &amp; Workflow Automation</h3>
+          <p class="text-sm text-muted leading-relaxed mt-3"><strong class="text-navy">How it helps:</strong> Lets your team adopt Microsoft Copilot and automated finance workflows safely without leaking payroll, TFNs, or client data into public models. Includes full Privacy Act APP 1.7 to 1.9 automated decision documentation.</p>
+          <p class="text-xs text-navy font-medium mt-4 pt-3 border-t border-rule">Outcome: Defensible AI policy, DLP guardrails, and documented board register.</p>
+        </div>
+
+        <div class="bg-white border border-rule p-7">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">Service 03 &middot; Fraud &amp; Control Engineering</p>
+          <h3 class="font-editorial text-2xl text-navy mt-2">Payment Fraud &amp; Exception Controls</h3>
+          <p class="text-sm text-muted leading-relaxed mt-3"><strong class="text-navy">How it helps:</strong> Solves the "80% automation trap" where software dumps messy exceptions into unowned queues. We deploy deterministic checks over Xero, MYOB, or NetSuite to catch changed supplier BSBs, duplicate bills, and approval gaps before funds move.</p>
+          <p class="text-xs text-navy font-medium mt-4 pt-3 border-t border-rule">Outcome: Dual-control payment safety and clean exception audit trails.</p>
+        </div>
+
+        <div class="bg-white border border-rule p-7">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">Service 04 &middot; Board &amp; Partner Education</p>
+          <h3 class="font-editorial text-2xl text-navy mt-2">Executive AI &amp; Cyber Hygiene Briefings</h3>
+          <p class="text-sm text-muted leading-relaxed mt-3"><strong class="text-navy">How it helps:</strong> Equips boards, finance teams, and accounting firm partners in a single half-day session with plain-English obligations, live fraud simulations, and ready-to-adopt governance templates.</p>
+          <p class="text-xs text-navy font-medium mt-4 pt-3 border-t border-rule">Outcome: Immediate board literacy, policy pack, and 90-day rollout checklist.</p>
         </div>
       </div>
     </section>
 
     <section class="bg-paper-alt border-b border-rule py-16 sm:py-20">
-      <div class="max-w-5xl mx-auto px-6 sm:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p class="text-xs uppercase tracking-[0.16em] text-muted font-medium">Proof of Work &middot; Zero-Upload Utilities</p>
-            <h2 class="font-editorial text-3xl text-navy mt-2">We build working controls, not slide decks.</h2>
-          </div>
-          <a href="/lab/" class="text-xs uppercase tracking-[0.14em] font-semibold text-navy border-b border-navy pb-0.5 self-start sm:self-auto">
-            Enter Private Controls Lab &rarr;
-          </a>
+      <div class="max-w-6xl mx-auto px-6 sm:px-8">
+        <div class="max-w-3xl">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-brass font-semibold">Commercial Rationale &middot; Why Clients Pay Us</p>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-navy mt-2 leading-tight">Why pay an AI-native Chartered Accounting firm?</h2>
+          <p class="text-sm text-muted mt-3 leading-relaxed">Australian businesses face a clear market gap: traditional firms lack engineering speed, while pure AI vendors lack financial accountability.</p>
         </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-          <div class="bg-[#FAF9F6] border border-rule p-6 flex flex-col justify-between">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.14em] text-accent font-semibold">Interactive Diagnostic</p>
-              <h3 class="font-editorial text-xl text-navy mt-2">Board AI &amp; Controls Scorecard</h3>
-              <p class="text-sm text-muted leading-relaxed mt-2">60-second client-side readiness check aligned to APP 1.7–1.9 and payment controls. Generates a printable 1-page Board Risk Brief.</p>
-            </div>
-            <a href="/lab/" class="mt-5 inline-block text-xs uppercase tracking-[0.12em] font-semibold text-navy hover:underline">Launch Diagnostic &rarr;</a>
+          <div class="bg-[#F8F7F3] border border-rule p-6">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted font-semibold">Traditional Accounting Firm</p>
+            <h3 class="font-editorial text-xl text-navy mt-2">Billable Hours &amp; Manual Spreadsheets</h3>
+            <ul class="mt-4 space-y-2 text-sm text-muted">
+              <li>&bull; Understands accounting standards but relies on manual rework</li>
+              <li>&bull; Rarely builds deterministic automation or DLP guardrails</li>
+              <li>&bull; Slow partner turnaround and high hourly overhead</li>
+            </ul>
           </div>
-          <div class="bg-[#FAF9F6] border border-rule p-6 flex flex-col justify-between">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.14em] text-accent font-semibold">Live Client-Side Tool</p>
-              <h3 class="font-editorial text-xl text-navy mt-2">Bill Check Utility</h3>
-              <p class="text-sm text-muted leading-relaxed mt-2">Runs eight deterministic checks over Xero, MYOB, or QuickBooks exports entirely inside your browser—zero file upload, zero retention.</p>
-            </div>
-            <a href="https://beiz.com.au/bill-check/" target="_blank" rel="noopener noreferrer" class="mt-5 inline-block text-xs uppercase tracking-[0.12em] font-semibold text-navy hover:underline">Open Bill Check &rarr;</a>
+
+          <div class="bg-[#F8F7F3] border border-rule p-6">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted font-semibold">Pure Tech / AI Agency</p>
+            <h3 class="font-editorial text-xl text-navy mt-2">Flashy Demos Without Controls</h3>
+            <ul class="mt-4 space-y-2 text-sm text-muted">
+              <li>&bull; Builds brittle bots that break at month-end exceptions</li>
+              <li>&bull; No Chartered Accountant accountability or board governance</li>
+              <li>&bull; Blind to Privacy Act APP 1.7 to 1.9 and payment segregation</li>
+            </ul>
           </div>
-          <div class="bg-[#FAF9F6] border border-rule p-6 flex flex-col justify-between">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.14em] text-accent font-semibold">Live Continuity Tool</p>
-              <h3 class="font-editorial text-xl text-navy mt-2">Leave Cover Framework</h3>
-              <p class="text-sm text-muted leading-relaxed mt-2">Structured finance continuity and handover checklists designed to eliminate key-person risk during staff leave or transitions.</p>
-            </div>
-            <a href="https://beiz.com.au/leave-cover/" target="_blank" rel="noopener noreferrer" class="mt-5 inline-block text-xs uppercase tracking-[0.12em] font-semibold text-navy hover:underline">Open Leave Cover &rarr;</a>
+
+          <div class="bg-navy text-white border border-[#0F1E36] p-6">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#C8B08A] font-semibold">Beiz Data &amp; Accounting</p>
+            <h3 class="font-editorial text-xl text-white mt-2">AI-Native Engineering + CA Sign-Off</h3>
+            <ul class="mt-4 space-y-2 text-sm text-stone-200">
+              <li>&bull; Operational in 14 days instead of a 4-month $200k+ hire</li>
+              <li>&bull; Deterministic fraud &amp; AI controls tested before deployment</li>
+              <li>&bull; Backed by CA ANZ (CPP), GAICD, and Chubb PI + Cyber cover</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="max-w-5xl mx-auto px-6 sm:px-8 py-16">
+    <section class="max-w-6xl mx-auto px-6 sm:px-8 py-16">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 class="font-editorial text-2xl sm:text-3xl text-navy">Engagements are scoped privately after a 20-minute briefing.</h2>
-          <p class="text-sm text-muted mt-2 max-w-xl">No public rate cards or generic packages—every mandate is structured around your entity complexity, risk posture, and board timeline.</p>
+          <h2 class="font-editorial text-2xl sm:text-3xl text-navy">See our controls catch real fraud and AI leaks in 10 seconds.</h2>
+          <p class="text-sm text-muted mt-2 max-w-xl">Test our zero-upload Live Finance &amp; AI Control Simulator in the Controls Lab, or book a confidential 20-minute scoping discussion.</p>
         </div>
-        <a href="/contact/" class="px-6 py-3.5 bg-navy hover:bg-navy-hover text-white text-xs uppercase tracking-[0.14em] font-medium transition-colors whitespace-nowrap self-start md:self-auto">
-          Schedule a Briefing
-        </a>
+        <div class="flex flex-wrap gap-3">
+          <a href="/lab/" class="px-5 py-3.5 border border-[#0F1E36] text-navy hover:bg-paper-alt text-xs uppercase tracking-[0.14em] font-medium transition-colors whitespace-nowrap">
+            Try Live Simulator &rarr;
+          </a>
+          <a href="/contact/" class="px-6 py-3.5 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.14em] font-medium transition-colors whitespace-nowrap">
+            Schedule a Briefing
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="bg-[#FAF9F6] border-t border-rule py-10 text-xs text-muted">
-    <div class="max-w-5xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <p>&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; Canberra, ACT</p>
+  <footer class="bg-[#F8F7F3] border-t border-rule py-10 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-4">
+        <img src="/assets/media/ca-logo.svg" alt="Chartered Accountant ANZ" class="h-8 w-auto object-contain shrink-0" />
+        <div class="leading-relaxed">
+          <p class="text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
+          <p class="text-[11px] text-muted mt-0.5">Liability limited by a scheme approved under Professional Standards Legislation.</p>
+        </div>
+      </div>
       <div class="flex flex-wrap gap-6">
+        <a href="/services/" class="hover:text-navy transition-colors">Services</a>
         <a href="/lab/" class="hover:text-navy transition-colors">Controls Lab</a>
-        <a href="https://beiz.com.au/bill-check/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">Bill Check</a>
-        <a href="https://beiz.com.au/leave-cover/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">Leave Cover</a>
         <a href="https://www.linkedin.com/in/puravmehtaca/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">LinkedIn</a>
       </div>
     </div>

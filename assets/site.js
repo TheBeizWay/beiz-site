@@ -1,9 +1,6 @@
 (function () {
-  // Optional n8n webhook URL — paste your n8n Production Webhook URL here when ready.
-  // When empty, enquiries gracefully open a pre-formatted confidential email and copyable brief.
   window.BEIZ_WEBHOOK_URL = window.BEIZ_WEBHOOK_URL || "";
 
-  // Mobile menu toggle
   var btn = document.getElementById('mobileMenuBtn');
   var menu = document.getElementById('mobileMenu');
   var iconOpen = document.getElementById('menuIconOpen');
@@ -19,39 +16,135 @@
     });
   }
 
+  // 0. Live Finance & AI Control Simulator (/lab/)
+  var simPresets = {
+    bec: {
+      label: "Scenario 01: Supplier Invoice Redirection (BEC Fraud)",
+      text: "URGENT: Hi Finance, please update Apex Logistics Pty Ltd bank details effective immediately to BSB 062-998 Account 44819201 and release invoice #INV-8842 ($48,500) before 4pm today. Director approved by email."
+    },
+    dlp: {
+      label: "Scenario 02: Copilot / Shadow AI Prompt Leakage",
+      text: "Summarise this Q4 payroll variance and draft an email to the board: Staff member J. Smith (TFN 482 910 334), BSB 082-057 Acct 77319022, bonus $32,000. Paste full client debtor ledger attached below."
+    },
+    app: {
+      label: "Scenario 03: Privacy Act APP 1.7 to 1.9 Automated Decision",
+      text: "Deploy automated AI credit-scoring model to auto-decline loan applications and screen job candidates without manual review. Current website privacy policy was last updated in 2023."
+    }
+  };
+
+  function runControlScan(rawText) {
+    var outBox = document.getElementById('simResults');
+    var statusBadge = document.getElementById('simStatusBadge');
+    if (!outBox || !statusBadge) return;
+
+    var text = rawText || "";
+    var findings = [];
+
+    // Deterministic Rule 1: Australian BSB / Bank Account change + urgency
+    var hasBsb = /\b\d{3}[-\s]?\d{3}\b/.test(text);
+    var hasUrgentBank = /(update.*bank|bank details|bsb|account|wire|release invoice|urgent)/i.test(text);
+    if (hasBsb && hasUrgentBank) {
+      findings.push({
+        level: "CRITICAL BLOCK",
+        rule: "Payment & Supplier Masterfile Control",
+        detail: "Detected BSB/account change combined with payment release language. Automated payment blocked until independent callback verification against existing masterfile records."
+      });
+    }
+
+    // Deterministic Rule 2: TFN / Sensitive Payroll PII in AI prompt
+    var hasTfn = /\b\d{3}\s?\d{3}\s?\d{3}\b/.test(text);
+    var hasAiLeak = /(tfn|payroll|debtor ledger|paste|summarise|copilot|chatgpt|prompt)/i.test(text);
+    if (hasTfn || (hasAiLeak && hasBsb)) {
+      findings.push({
+        level: "DLP REDACTION",
+        rule: "Shadow AI & Privacy Data Loss Prevention",
+        detail: "Detected potential Australian Tax File Number (TFN), payroll, or bank account identifiers in an AI workflow. Blocked from external LLM ingestion; requires governed tenant DLP boundary."
+      });
+    }
+
+    // Deterministic Rule 3: Privacy Act APP 1.7 to 1.9 Automated Decision-Making
+    var hasAdm = /(auto-decline|automated.*scoring|credit-scoring|screen.*candidates|without manual review|automated decision)/i.test(text);
+    if (hasAdm) {
+      findings.push({
+        level: "REGULATORY HOLD",
+        rule: "Australian Privacy Act APP 1.7 to 1.9 (Commenced 10 Dec 2026)",
+        detail: "Automated decision-making affecting individuals detected without documented Privacy Policy disclosure or human-review escalation. Mandatory disclosure and register update required before go-live."
+      });
+    }
+
+    if (findings.length === 0) {
+      statusBadge.textContent = "NO CRITICAL TRIGGERS DETECTED";
+      statusBadge.className = "px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] font-semibold bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]";
+      outBox.innerHTML = '<p class="text-sm text-muted">No deterministic BEC fraud, TFN/DLP leakage, or APP 1.7 to 1.9 triggers detected in the current text. Try selecting one of the three real-world scenarios above or editing the text to include a BSB, TFN, or automated decision rule.</p>';
+      return;
+    }
+
+    statusBadge.textContent = findings.length + " CONTROL INTERVENTION" + (findings.length > 1 ? "S" : "") + " TRIGGERED";
+    statusBadge.className = "px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] font-semibold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]";
+
+    outBox.innerHTML = findings.map(function (f) {
+      return '<div class="border-l-2 border-[#991B1B] bg-[#FEF2F2]/60 p-4">' +
+        '<p class="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#991B1B]">' + f.level + ' &middot; ' + f.rule + '</p>' +
+        '<p class="text-sm text-[#161C24] mt-1 leading-relaxed">' + f.detail + '</p>' +
+        '</div>';
+    }).join("");
+  }
+
+  var simInput = document.getElementById('simInput');
+  var simRunBtn = document.getElementById('simRunBtn');
+  if (simInput) {
+    document.querySelectorAll('.sim-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var key = tab.getAttribute('data-sim');
+        var preset = simPresets[key];
+        if (!preset) return;
+        document.querySelectorAll('.sim-tab').forEach(function (t) {
+          t.classList.toggle('sim-active', t === tab);
+        });
+        simInput.value = preset.text;
+        runControlScan(preset.text);
+      });
+    });
+    if (simRunBtn) {
+      simRunBtn.addEventListener('click', function () { runControlScan(simInput.value); });
+    }
+    simInput.value = simPresets.bec.text;
+    runControlScan(simPresets.bec.text);
+  }
+
   // 1. Interactive Managed Pod Control Architecture (/services/)
   var podData = {
     boundary: {
-      stage: "Stage 01 — Client ERP & Data Boundary",
-      title: "Least-Privilege Access & Zero Unattended Payments",
-      objective: "Isolate operational data processing from payment release authority so no single person or automation can move funds.",
-      control: "Role-based access in Xero, NetSuite, or MYOB with read/prepare permissions only. Bank payment batch release stays strictly with your onshore directors.",
+      stage: "Stage 01. Client ERP and Data Boundary",
+      title: "Least-Privilege Access and Zero Unattended Payments",
+      objective: "Separate operational data processing from payment release authority so no single user or automation can move funds.",
+      control: "Role-based access in Xero, NetSuite, or MYOB with prepare-only permissions. Bank payment batch release stays strictly with your onshore directors.",
       never: "No shared credentials, no unattended payment execution, and no unlogged bulk exports.",
-      evidence: "Monthly user-access review log and exception register signed off prior to board pack distribution."
+      evidence: "Monthly user-access review log and exception register signed off before board pack distribution."
     },
     governance: {
-      stage: "Stage 02 — Access & APP 8 Governance Layer",
-      title: "Privacy Act APP 8 & APP 1.7–1.9 Guardrails",
-      objective: "Ensure any cross-border specialist support and automated workflow meets Australian Privacy Act obligations.",
-      control: "Documented APP 8 cross-border accountability, encrypted VDI/workspace controls, and deterministic validation rules before any AI-assisted summarisation.",
-      never: "No client PII or bank files pasted into public generative AI models; no undocumented black-box scoring.",
-      evidence: "Maintained AI & Data Flow Register aligned to APP 1.7–1.9 (commenced 10 December 2026) and APP 8 contractual clauses."
+      stage: "Stage 02. Access and APP 8 Governance Layer",
+      title: "Privacy Act APP 8 and APP 1.7 to 1.9 Guardrails",
+      objective: "Ensure cross-border specialist support and automated workflows meet Australian Privacy Act obligations.",
+      control: "Documented APP 8 cross-border accountability, encrypted workspace controls, and deterministic validation rules before any AI-assisted summarisation.",
+      never: "No client PII or bank files pasted into public AI models, and no undocumented black-box scoring.",
+      evidence: "Maintained AI and Data Flow Register aligned to APP 1.7 to 1.9 (commenced 10 December 2026) and APP 8 clauses."
     },
     pod: {
-      stage: "Stage 03 — Dedicated Specialist Execution Pod",
+      stage: "Stage 03. Dedicated Specialist Execution Pod",
       title: "Continuous Delivery Without Executive Bottlenecks",
       objective: "Remove repetitive reconciliations, data hygiene, and reporting assembly from your CFO and senior finance leads.",
-      control: "Dedicated vetted finance and data specialists operating inside standard operating procedures with daily variance checks and documented working papers.",
+      control: "Dedicated vetted finance and data specialists working to documented standard operating procedures with daily variance checks.",
       never: "No rotating anonymous freelancers and no undocumented spreadsheet macros.",
       evidence: "Standardised close checklist, automated reconciliation variance logs, and full working-paper trail."
     },
     signoff: {
-      stage: "Stage 04 — Principal CA & GAICD Sign-Off",
-      title: "Australian Principal Accountability & Board Readiness",
-      objective: "Deliver board-grade assurance that numbers, controls, and technology risk have been reviewed by an Australian Chartered Accountant.",
-      control: "Purav Mehta (CA ANZ with Certificate of Public Practice, GAICD) reviews material exceptions, signs off executive packs, and leads quarterly board or partner briefings.",
-      never: "No junior-only handoffs and no Big Four partner vanishing act after the pitch.",
-      evidence: "Principal review memo, board-ready commentary, backed by Chubb Elite III Professional Indemnity including Cyber & Privacy Infringement Liability."
+      stage: "Stage 04. Principal CA and GAICD Sign-Off",
+      title: "Australian Principal Accountability and Board Readiness",
+      objective: "Provide board-grade assurance that numbers, controls, and technology risk are reviewed by an Australian Chartered Accountant.",
+      control: "Purav Mehta (CA ANZ with Certificate of Public Practice, GAICD) reviews material exceptions, signs off executive packs, and leads quarterly briefings.",
+      never: "No junior-only handoffs and no partner disappearing after the initial pitch.",
+      evidence: "Principal review memo and board commentary, backed by Chubb Elite III Professional Indemnity including Cyber and Privacy Liability."
     }
   };
 
@@ -74,42 +167,37 @@
   }
 
   document.querySelectorAll('.pod-node').forEach(function (el) {
-    el.addEventListener('click', function () {
-      selectPod(el.getAttribute('data-pod'));
-    });
+    el.addEventListener('click', function () { selectPod(el.getAttribute('data-pod')); });
   });
   selectPod('boundary');
 
   // 2. Executive Benchmark Modeller (/services/)
   var profiles = {
-    fintech: {
-      label: "Growing Fintech / Non-Bank Lender (20–50 staff)",
-      inhouseRole: "Senior Finance Systems & Controls Manager",
-      inhouseCost: "$205k–$235k / yr (base, super, recruitment & on-costs)",
-      inhouseLag: "12–16 weeks to recruit & onboard",
-      inhouseRisk: "Single-person dependency; still requires external AI/Privacy counsel",
-      podDeploy: "Operational within 14 days under Principal CA/GAICD oversight",
-      podOutcome: "Target close cut to 3–4 business days + APP 1.7–1.9 & AML/CTF readiness",
-      podContinuity: "Specialist pod continuity + Principal accountability; scoped privately"
+    growth: {
+      inhouseRole: "Senior Finance Systems and Controls Manager",
+      inhouseCost: "$205k to $235k per year (base, super, recruitment, on-costs)",
+      inhouseLag: "12 to 16 weeks to recruit and onboard",
+      inhouseRisk: "Single-person dependency; still requires external AI and Privacy counsel",
+      podDeploy: "Operational within 14 days under Principal CA and GAICD oversight",
+      podOutcome: "Target close cut to 3 to 4 business days with APP 1.7 to 1.9 readiness",
+      podContinuity: "Specialist pod continuity and Principal accountability, scoped privately"
     },
     group: {
-      label: "Multi-Entity Private Group (50–120 staff)",
-      inhouseRole: "Group Financial Controller + Systems Analyst (2 FTE)",
-      inhouseCost: "$340k–$390k / yr combined fully loaded cost",
-      inhouseLag: "16–20 weeks across two specialist hires",
-      inhouseRisk: "Fragmented intercompany spreadsheets & ungoverned Copilot rollout",
-      podDeploy: "Phased 30-60-90 day consolidation & control architecture",
-      podOutcome: "Unified multi-entity board pack + automated supplier & bank controls",
-      podContinuity: "Dedicated execution pod + quarterly board governance briefings"
+      inhouseRole: "Group Financial Controller plus Systems Analyst (2 FTE)",
+      inhouseCost: "$340k to $390k per year combined fully loaded cost",
+      inhouseLag: "16 to 20 weeks across two specialist hires",
+      inhouseRisk: "Fragmented intercompany spreadsheets and ungoverned Copilot rollout",
+      podDeploy: "Phased 30-60-90 day consolidation and control architecture",
+      podOutcome: "Unified multi-entity board pack with automated supplier and bank controls",
+      podContinuity: "Dedicated execution pod plus quarterly board governance briefings"
     },
     firm: {
-      label: "Mid-Tier Accounting / Advisory Firm (15–40 staff)",
-      inhouseRole: "Internal AI / Automation Lead + Practice Operations Manager",
-      inhouseCost: "$190k–$225k / yr fully loaded",
-      inhouseLag: "10–14 weeks; scarce hybrid CA + technology talent",
-      inhouseRisk: "Partners exposed to unregulated AI usage & client data leakage",
-      podDeploy: "Immediate practice diagnostic + partner workshop + workflow build",
-      podOutcome: "Governed AI workflows, client-side QA tools & APP 8 pod controls",
+      inhouseRole: "Internal AI Automation Lead plus Practice Operations Manager",
+      inhouseCost: "$190k to $225k per year fully loaded",
+      inhouseLag: "10 to 14 weeks; scarce hybrid CA and technology talent",
+      inhouseRisk: "Partners exposed to unregulated AI usage and client data leakage",
+      podDeploy: "Immediate practice diagnostic, partner workshop, and workflow build",
+      podOutcome: "Governed AI workflows, client-side QA tools, and APP 8 pod controls",
       podContinuity: "Principal-to-Partner engagement with zero client-poaching conflict"
     }
   };
@@ -118,11 +206,10 @@
     var sel = document.getElementById('benchProfile');
     var days = document.getElementById('benchCloseDays');
     if (!sel || !days) return;
-    var p = profiles[sel.value] || profiles.fintech;
+    var p = profiles[sel.value] || profiles.growth;
     var closeDays = parseInt(days.value, 10) || 8;
     var daysValEl = document.getElementById('benchCloseDaysVal');
     if (daysValEl) daysValEl.textContent = closeDays + " business days";
-
     var savedDays = Math.max(2, closeDays - 3);
     var set = function (id, val) {
       var el = document.getElementById(id);
@@ -133,7 +220,7 @@
     set('bmInhouseLag', p.inhouseLag);
     set('bmInhouseRisk', p.inhouseRisk);
     set('bmPodDeploy', p.podDeploy);
-    set('bmPodOutcome', p.podOutcome + " (reclaiming ~" + savedDays + " days each month-end).");
+    set('bmPodOutcome', p.podOutcome + " (reclaiming roughly " + savedDays + " days each month-end).");
     set('bmPodContinuity', p.podContinuity);
   }
 
@@ -143,16 +230,16 @@
   if (benchCloseEl) benchCloseEl.addEventListener('input', updateBenchmark);
   updateBenchmark();
 
-  // 3. Private Controls Lab — 60-Second APP 1.7–1.9 & Controls Diagnostic (/lab/)
+  // 3. Private Controls Lab Diagnostic (/lab/)
   var diagQuestions = [
-    { id: "q1", label: "APP 1.7–1.9 Automated Decision-Making", gap: "No documented Privacy Policy disclosure or register for automated decisions affecting individuals (commenced 10 Dec 2026)." },
-    { id: "q2", label: "Copilot & Shadow AI Data Controls", gap: "Staff can paste client, payroll, or financial records into ungoverned AI tools without DLP or policy guardrails." },
-    { id: "q3", label: "Payment & Supplier Masterfile Segregation", gap: "Same user or unverified workflow can alter supplier bank details and prepare payment batches." },
-    { id: "q4", label: "Month-End Close & Exception Trail", gap: "Month-end reconciliations exceed 5 business days or rely on undocumented manual spreadsheets." },
-    { id: "q5", label: "APP 8 Offshore & Third-Party Oversight", gap: "Offshore or third-party finance support lacks documented APP 8 accountability and least-privilege access." },
-    { id: "q6", label: "Board AI & Cyber Governance Reporting", gap: "Board lacks a quarterly AI risk register, control testing evidence, and cyber/privacy incident playbook." }
+    { id: "q1", label: "APP 1.7 to 1.9 Automated Decision-Making", gap: "No documented Privacy Policy disclosure or register for automated decisions affecting individuals (commenced 10 Dec 2026)." },
+    { id: "q2", label: "Copilot and Shadow AI Data Controls", gap: "Staff can paste client, payroll, or financial records into ungoverned AI tools without DLP or policy guardrails." },
+    { id: "q3", label: "Payment and Supplier Masterfile Segregation", gap: "Same user or unverified workflow can alter supplier bank details and prepare payment batches." },
+    { id: "q4", label: "Month-End Close and Exception Trail", gap: "Month-end reconciliations exceed 5 business days or rely on undocumented manual spreadsheets." },
+    { id: "q5", label: "APP 8 Offshore and Third-Party Oversight", gap: "Offshore or third-party finance support lacks documented APP 8 accountability and least-privilege access." },
+    { id: "q6", label: "Board AI and Cyber Governance Reporting", gap: "Board lacks a quarterly AI risk register, control testing evidence, and cyber incident playbook." }
   ];
-  var diagState = { q1: 0, q2: 0, q3: 1, q4: 0, q5: 1, q6: 0 }; // 0 = Exposure, 1 = Partial, 2 = Defensible
+  var diagState = { q1: 0, q2: 0, q3: 1, q4: 0, q5: 1, q6: 0 };
 
   function renderDiagnostic() {
     var scoreEl = document.getElementById('diagScoreLabel');
@@ -168,11 +255,7 @@
       var val = diagState[q.id];
       total += val;
       if (val < 2) {
-        gaps.push({
-          severity: val === 0 ? "High Priority" : "Strengthen",
-          label: q.label,
-          text: q.gap
-        });
+        gaps.push({ severity: val === 0 ? "High Priority" : "Strengthen", label: q.label, text: q.gap });
       }
       document.querySelectorAll('[data-q="' + q.id + '"]').forEach(function (b) {
         b.classList.toggle('diag-selected', parseInt(b.getAttribute('data-val'), 10) === val);
@@ -184,10 +267,10 @@
 
     if (pct < 45) {
       tierEl.textContent = "Material Board Exposure";
-      summaryEl.textContent = "Your current environment carries unmitigated exposure across Privacy Act APP 1.7–1.9, AI data handling, or financial control segregation. Recommend an immediate 14-day Controls Diagnostic before scaling automation.";
+      summaryEl.textContent = "Your current environment carries unmitigated exposure across Privacy Act APP 1.7 to 1.9, AI data handling, or financial control segregation. Recommend a 14-day Controls Diagnostic before scaling automation.";
     } else if (pct < 80) {
       tierEl.textContent = "Transitional Governance";
-      summaryEl.textContent = "Foundational processes exist, but manual bottlenecks and partial AI or APP 8 guardrails leave leadership exposed under audit or regulatory inquiry. Recommend a 30-60-90 day remediation sprint.";
+      summaryEl.textContent = "Foundational processes exist, but manual bottlenecks and partial AI or APP 8 guardrails leave leadership exposed under regulatory inquiry. Recommend a 30-60-90 day remediation sprint.";
     } else {
       tierEl.textContent = "Defensible Baseline";
       summaryEl.textContent = "Strong core controls are in place. Focus next on quarterly executive assurance, automated exception monitoring, and Principal-reviewed board packs.";
@@ -202,7 +285,7 @@
     } else {
       gaps.forEach(function (g) {
         var li = document.createElement('li');
-        li.className = "text-sm leading-relaxed border-l-2 border-[#13294B] pl-3";
+        li.className = "text-sm leading-relaxed border-l-2 border-[#0F1E36] pl-3";
         li.innerHTML = '<span class="text-[11px] uppercase tracking-[0.12em] font-semibold text-navy">' + g.severity + ' &middot; ' + g.label + '</span><span class="block text-muted mt-0.5">' + g.text + '</span>';
         gapsList.appendChild(li);
       });
@@ -211,12 +294,11 @@
     if (roadmapEl) {
       var topGap = gaps.length > 0 ? gaps[0].label : "Quarterly Assurance";
       roadmapEl.innerHTML =
-        '<li><strong>Days 1–30:</strong> Lock down ' + topGap + ', establish least-privilege ERP/AI boundaries, and document APP 1.7–1.9 &amp; APP 8 registers.</li>' +
-        '<li><strong>Days 31–60:</strong> Deploy standardised close checklists, automated reconciliation checks, and Principal-reviewed exception logs.</li>' +
-        '<li><strong>Days 61–90:</strong> Transition to steady-state Managed Pod reporting with quarterly board governance briefings.</li>';
+        '<li><strong>Days 1 to 30:</strong> Lock down ' + topGap + ', establish least-privilege ERP and AI boundaries, and document APP 1.7 to 1.9 and APP 8 registers.</li>' +
+        '<li><strong>Days 31 to 60:</strong> Deploy standardised close checklists, automated reconciliation checks, and Principal-reviewed exception logs.</li>' +
+        '<li><strong>Days 61 to 90:</strong> Transition to steady-state Managed Pod reporting with quarterly board governance briefings.</li>';
     }
 
-    // Store summary for Contact handoff
     var briefText = "Controls Readiness: " + pct + "% (" + tierEl.textContent + ")\nPriority Areas:\n" +
       (gaps.length ? gaps.map(function (g) { return "- [" + g.severity + "] " + g.label; }).join("\n") : "- Quarterly independent assurance");
     window.__beizLatestBrief = briefText;
@@ -224,18 +306,14 @@
 
   document.querySelectorAll('.diag-btn').forEach(function (btnEl) {
     btnEl.addEventListener('click', function () {
-      var qid = btnEl.getAttribute('data-q');
-      var val = parseInt(btnEl.getAttribute('data-val'), 10);
-      diagState[qid] = val;
+      diagState[btnEl.getAttribute('data-q')] = parseInt(btnEl.getAttribute('data-val'), 10);
       renderDiagnostic();
     });
   });
   renderDiagnostic();
 
   var printBtn = document.getElementById('printBriefBtn');
-  if (printBtn) {
-    printBtn.addEventListener('click', function () { window.print(); });
-  }
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
 
   var carryBtn = document.getElementById('carryBriefBtn');
   if (carryBtn) {
@@ -253,7 +331,6 @@
     });
   }
 
-  // Pre-fill contact notes if coming from /lab/ on standalone multi-page site
   try {
     var savedBrief = sessionStorage.getItem('beiz_diag_brief');
     var noteFieldInit = document.getElementById('enqNotes');
@@ -263,7 +340,7 @@
     }
   } catch (e) {}
 
-  // 4. Confidential Enquiry Form + n8n Webhook Integration (/contact/)
+  // 4. Confidential Enquiry Form
   var form = document.getElementById('beizEnquiryForm');
   var statusBox = document.getElementById('enquiryStatus');
   if (form && statusBox) {
@@ -279,34 +356,28 @@
         submittedAt: new Date().toISOString(),
         source: 'beiz.com.au'
       };
-
       var showConfirmation = function (modeMsg) {
         statusBox.classList.remove('hidden');
-        statusBox.innerHTML = '<p class="font-medium text-navy">Confidential brief prepared for Purav Mehta CA, GAICD.</p><p class="text-xs text-muted mt-1">' + modeMsg + '</p>';
+        statusBox.innerHTML = '<p class="font-medium text-navy">Confidential brief prepared for Beiz Data &amp; Accounting.</p><p class="text-xs text-muted mt-1">' + modeMsg + '</p>';
       };
-
       if (window.BEIZ_WEBHOOK_URL) {
         fetch(window.BEIZ_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         }).then(function () {
-          showConfirmation('Received via Beiz secure intake pipeline. Purav responds personally within one business day.');
+          showConfirmation('Received via Beiz secure intake pipeline. Our Principal responds personally within one business day.');
           form.reset();
         }).catch(function () {
-          showConfirmation('Direct intake unavailable—please email purav.mehta90@gmail.com or call 0433 029 542.');
+          showConfirmation('Direct intake unavailable. Please email purav.mehta90@gmail.com or call 0433 029 542.');
         });
       } else {
-        var subject = encodeURIComponent('Confidential Scoping Discussion — ' + (payload.org || payload.name || 'Beiz Enquiry'));
+        var subject = encodeURIComponent('Confidential Scoping Discussion: ' + (payload.org || payload.name || 'Beiz Enquiry'));
         var body = encodeURIComponent(
-          'Name: ' + payload.name + '\n' +
-          'Role: ' + payload.role + '\n' +
-          'Organisation: ' + payload.org + '\n' +
-          'Email: ' + payload.email + '\n' +
-          'Focus Area: ' + payload.topic + '\n\n' +
-          'Brief:\n' + payload.notes
+          'Name: ' + payload.name + '\nRole: ' + payload.role + '\nOrganisation: ' + payload.org +
+          '\nEmail: ' + payload.email + '\nFocus Area: ' + payload.topic + '\n\nBrief:\n' + payload.notes
         );
-        showConfirmation('Your email client can send this brief directly, or you can copy it to purav.mehta90@gmail.com. <a href="mailto:purav.mehta90@gmail.com?subject=' + subject + '&body=' + body + '" class="underline text-navy font-medium">Open in Email Client &rarr;</a>');
+        showConfirmation('Send this brief directly via your email client, or write to purav.mehta90@gmail.com. <a href="mailto:purav.mehta90@gmail.com?subject=' + subject + '&body=' + body + '" class="underline text-navy font-medium">Open in Email Client &rarr;</a>');
       }
     });
   }
