@@ -396,4 +396,92 @@
       }
     });
   }
+
+  // 5. Interactive 90-Second Walkthrough Player (Homepage)
+  var walkSteps = [
+    {
+      tag: "00:00 / Chapter 01",
+      title: "Silent Xero BSB Change Intercepted in 4 Seconds",
+      desc: "When an AP user edits a supplier's BSB in Xero, Xero only emails the editor. Our self-hosted n8n webhook detects the contact update, pauses the pre-ABA batch, and pings your director out-of-band for dual approval.",
+      lines: [
+        '<p><span class="text-accent font-semibold">[WEBHOOK]</span> Xero Contact Updated: Apex Logistics Pty Ltd</p>',
+        '<p><span class="text-[#991B1B] font-semibold">[DIFF]</span> BSB changed 062-000 &rarr; 062-998 (Editor-only alert gap detected)</p>',
+        '<p><span class="text-accent font-semibold">[ACTION]</span> ABA Batch Held &middot; Director SMS/Slack Dual-Approval Sent</p>'
+      ]
+    },
+    {
+      tag: "00:30 / Chapter 02",
+      title: "Shadow AI & TFN Paste Blocked Before Leaving Tenant",
+      desc: "Staff pasting payroll CSVs or client trial balances into unmanaged public LLMs exposes TFNs and breaches Privacy Act APP 8. Our read-only Microsoft 365 Copilot DLP boundary intercepts PII automatically.",
+      lines: [
+        '<p><span class="text-accent font-semibold">[DLP SCAN]</span> Prompt intercepted: Q4 Payroll &amp; TFN 482-910-334</p>',
+        '<p><span class="text-[#991B1B] font-semibold">[BLOCK]</span> External LLM egress denied &middot; Read-only ERP scope enforced</p>',
+        '<p><span class="text-accent font-semibold">[LOGGED]</span> Event written to monthly Board &amp; ASD Essentials Evidence Pack</p>'
+      ]
+    },
+    {
+      tag: "01:00 / Chapter 03",
+      title: "APP 1.7–1.9 Register & 48-Hour Client Response SLA",
+      desc: "Every automated credit, HR, or finance workflow is mapped to your post-10 December 2026 Automated Decision Register. Client enquiries trigger an automated 48-hour n8n SLA timer so zero leads slip through.",
+      lines: [
+        '<p><span class="text-accent font-semibold">[REGISTER]</span> APP 1.7–1.9 disclosure verified &middot; Human oversight logged</p>',
+        '<p><span class="text-accent font-semibold">[N8N SLA]</span> New enquiry logged &middot; 48-hour response timer armed</p>',
+        '<p><span class="text-accent font-semibold">[CHECK]</span> If unreplied at 48h &rarr; Auto-reminder + Principal escalation sent</p>'
+      ]
+    }
+  ];
+  var currentWalk = 0;
+  function renderWalk(idx) {
+    currentWalk = idx % walkSteps.length;
+    var s = walkSteps[currentWalk];
+    var set = function (id, val, isHtml) {
+      var el = document.getElementById(id);
+      if (el) { if (isHtml) el.innerHTML = val; else el.textContent = val; }
+    };
+    set('walkChapterTag', s.tag, false);
+    set('walkTitle', s.title, false);
+    set('walkDesc', s.desc, false);
+    set('walkTerminal', s.lines.join(''), true);
+    document.querySelectorAll('.chapter-btn').forEach(function (b) {
+      b.classList.toggle('chapter-active', parseInt(b.getAttribute('data-chapter'), 10) === currentWalk);
+    });
+  }
+  document.querySelectorAll('.chapter-btn').forEach(function (b) {
+    b.addEventListener('click', function () { renderWalk(parseInt(b.getAttribute('data-chapter'), 10)); });
+  });
+  var walkNextBtn = document.getElementById('walkNextBtn');
+  if (walkNextBtn) walkNextBtn.addEventListener('click', function () { renderWalk(currentWalk + 1); });
+
+  // 6. Homepage Quick-Email & 48-Hour SLA Form
+  var selectedQuickTopic = "Xero BSB & .ABA Watchdog";
+  document.querySelectorAll('.quick-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      selectedQuickTopic = chip.getAttribute('data-topic') || selectedQuickTopic;
+      document.querySelectorAll('.quick-chip').forEach(function (c) {
+        c.classList.toggle('chip-active', c === chip);
+        if (c !== chip) { c.classList.add('bg-white', 'text-navy'); } else { c.classList.remove('bg-white', 'text-navy'); }
+      });
+    });
+  });
+  var qForm = document.getElementById('quickEnquiryForm');
+  var qStatus = document.getElementById('quickEnquiryStatus');
+  if (qForm && qStatus) {
+    qForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var qEmail = (document.getElementById('qEmail') || {}).value || '';
+      var qOrg = (document.getElementById('qOrg') || {}).value || '';
+      var payload = { email: qEmail, org: qOrg, topic: selectedQuickTopic, slaHours: 48, submittedAt: new Date().toISOString(), source: 'beiz.com.au/quick-enquire' };
+      var showQ = function (msg) { qStatus.classList.remove('hidden'); qStatus.innerHTML = msg; };
+      if (window.BEIZ_WEBHOOK_URL) {
+        fetch(window.BEIZ_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          .then(function () { showQ('<strong class="text-navy">Received.</strong> Automated 48-hour SLA timer armed. If we do not reply within 48 hours, n8n sends an automatic follow-up and escalates to our Principal.'); qForm.reset(); })
+          .catch(function () { showQ('Direct pipeline unavailable. Email <a class="underline text-accent" href="mailto:purav.mehta90@gmail.com">purav.mehta90@gmail.com</a> directly.'); });
+      } else {
+        var sub = encodeURIComponent('Beiz Scoping (' + selectedQuickTopic + ')' + (qOrg ? ' - ' + qOrg : ''));
+        var bdy = encodeURIComponent('Hi Purav,\n\nI would like to discuss: ' + selectedQuickTopic + '\nOrganisation: ' + (qOrg || 'Not specified') + '\nReply Email: ' + qEmail + '\n');
+        showQ('<strong class="text-navy">Ready to send.</strong> <a class="underline text-accent font-semibold" href="mailto:purav.mehta90@gmail.com?subject=' + sub + '&body=' + bdy + '">Open pre-filled email now &rarr;</a> (Connect your n8n webhook URL in assets/site.js to activate automatic 48-hour follow-up reminders.)');
+      }
+    });
+  }
+
 })();

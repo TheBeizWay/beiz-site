@@ -1,0 +1,159 @@
+{
+  "name": "Beiz 48-Hour Client Enquiry & Auto-Reminder SLA",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Website Enquiry Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "beiz-enquiry",
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Send Instant Confirmation & Principal Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.body.email }}",
+        "subject": "Beiz Data & Accounting: Enquiry Received (48-Hour Principal SLA)",
+        "message": "Hi,\n\nThanks for reaching out regarding {{ $json.body.topic }}. Purav Mehta (Principal, CA, GAICD) will respond personally within 48 hours.\n\nBeiz Data & Accounting Pty Ltd | ABN 53 691 755 496\nLiability limited by a scheme approved under Professional Standards Legislation."
+      }
+    },
+    {
+      "id": "3",
+      "name": "Wait 48 Hours",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        300
+      ],
+      "parameters": {
+        "amount": 48,
+        "unit": "hours"
+      }
+    },
+    {
+      "id": "4",
+      "name": "Check Gmail Sent For Reply",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        940,
+        300
+      ],
+      "parameters": {
+        "operation": "getAll",
+        "filters": {
+          "q": "=in:sent to:{{ $('Website Enquiry Webhook').item.json.body.email }} newer_than:2d"
+        }
+      }
+    },
+    {
+      "id": "5",
+      "name": "No Reply Sent In 48 Hours?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $items().length }}",
+              "operation": "equal",
+              "value2": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6",
+      "name": "Send Automated 48h Follow-Up & Principal Escalation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        260
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Website Enquiry Webhook').item.json.body.email }}",
+        "ccList": "purav.mehta90@gmail.com",
+        "subject": "Following up on your Beiz Data & Accounting enquiry",
+        "message": "Hi,\n\nJust a quick automated check-in as 48 hours have passed since your enquiry about {{ $('Website Enquiry Webhook').item.json.body.topic }}. I have copied Purav directly so we can get your 20-minute scoping call locked in.\n\nReply directly to this email or call 0433 029 542.\n\nBeiz Data & Accounting Pty Ltd | ABN 53 691 755 496\nLiability limited by a scheme approved under Professional Standards Legislation."
+      }
+    }
+  ],
+  "connections": {
+    "Website Enquiry Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send Instant Confirmation & Principal Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Instant Confirmation & Principal Alert": {
+      "main": [
+        [
+          {
+            "node": "Wait 48 Hours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 48 Hours": {
+      "main": [
+        [
+          {
+            "node": "Check Gmail Sent For Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Gmail Sent For Reply": {
+      "main": [
+        [
+          {
+            "node": "No Reply Sent In 48 Hours?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Reply Sent In 48 Hours?": {
+      "main": [
+        [
+          {
+            "node": "Send Automated 48h Follow-Up & Principal Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
