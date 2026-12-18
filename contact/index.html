@@ -48,20 +48,19 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body class="antialiased selection:bg-slate-200 selection:text-slate-900">
-  <header class="sticky top-0 z-40 bg-[#F8F7F3]/95 backdrop-blur border-b border-rule">
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-rule">
     <div class="max-w-6xl mx-auto px-6 sm:px-8">
       <div class="flex items-center justify-between h-20">
         <a href="/" class="flex items-center gap-3 leading-tight">
           <img src="/assets/brand/beiz-mark.svg" alt="Beiz mark" class="h-8 w-8 object-contain" />
           <div>
-            <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
+            <span class="font-editorial text-lg sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
             <span class="text-[10px] uppercase tracking-[0.16em] text-muted block mt-0.5">Chartered Accountants &middot; Canberra</span>
           </div>
-          <img src="/assets/media/ca-logo.svg" alt="CA ANZ" class="hidden sm:block h-7 w-auto object-contain pl-3 ml-1 border-l border-rule" />
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
           <a href="/" class="hover:text-navy transition-colors">Home</a>
@@ -76,13 +75,13 @@
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-rule bg-[#F8F7F3] px-6 py-4 space-y-3 text-sm">
-      <a href="/" class="block text-muted hover:text-navy">Home</a>
-      <a href="/services/" class="block text-muted hover:text-navy">Services &amp; Managed Pods</a>
-      <a href="/lab/" class="block text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
-      <a href="/workshops/" class="block text-muted hover:text-navy">Executive Workshops</a>
-      <a href="/about/" class="block text-muted hover:text-navy">Principal &amp; Independence</a>
-      <a href="/contact/" class="block pt-2 text-navy font-medium">Book a Scoping Call &rarr;</a>
+    <div id="mobileMenu" aria-hidden="true" class="hidden md:hidden border-t border-rule bg-[#FAF9F6] px-6 py-3 divide-y divide-[#E2E5E9] text-sm">
+      <a href="/" class="block py-3 text-muted hover:text-navy">Home</a>
+      <a href="/services/" class="block py-3 text-muted hover:text-navy">Services &amp; Managed Pods</a>
+      <a href="/lab/" class="block py-3 text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
+      <a href="/workshops/" class="block py-3 text-muted hover:text-navy">Executive Workshops</a>
+      <a href="/about/" class="block py-3 text-muted hover:text-navy">Principal &amp; Independence</a>
+      <a href="/contact/" class="block py-3 text-accent font-semibold">Book a Scoping Call &rarr;</a>
     </div>
   </header>
 
@@ -109,35 +108,35 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="enqName" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Full Name</label>
-                <input id="enqName" type="text" required class="mt-1.5 w-full border border-rule bg-[#F8F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F1E36]" placeholder="e.g. Mark Henderson" />
+                <input id="enqName" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="e.g. Mark Henderson" />
               </div>
               <div>
                 <label for="enqRole" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Role / Title</label>
-                <input id="enqRole" type="text" required class="mt-1.5 w-full border border-rule bg-[#F8F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F1E36]" placeholder="e.g. CEO / CFO / Managing Partner" />
+                <input id="enqRole" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="e.g. CEO / CFO / Managing Partner" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="enqOrg" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Organisation</label>
-                <input id="enqOrg" type="text" required class="mt-1.5 w-full border border-rule bg-[#F8F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F1E36]" placeholder="Company or Practice Name" />
+                <input id="enqOrg" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="Company or Practice Name" />
               </div>
               <div>
                 <label for="enqEmail" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Work Email</label>
-                <input id="enqEmail" type="email" required class="mt-1.5 w-full border border-rule bg-[#F8F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F1E36]" placeholder="name@company.com.au" />
+                <input id="enqEmail" type="email" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="name@company.com.au" />
               </div>
             </div>
             <div>
               <label for="enqTopic" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Primary Mandate Focus</label>
-              <select id="enqTopic" class="mt-1.5 w-full border border-rule bg-[#F8F7F3] px-3.5 py-2.5 text-sm text-navy focus:outline-none focus:border-[#0F1E36]">
+              <select id="enqTopic" class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-navy focus:outline-none focus:border-[#0F3D3E]">
                 <option>Principal-Led Managed Finance &amp; Controls Pod</option>
-                <option>Governed AI, Copilot &amp; APP 1.7 to 1.9 Readiness</option>
+                <option>Governed AI, Copilot &amp; APP 1.7–1.9 Readiness</option>
                 <option>Payment Fraud &amp; Financial Controls Diagnostic</option>
                 <option>Executive Board / Partner AI &amp; Cyber Workshop</option>
               </select>
             </div>
             <div>
               <label for="enqNotes" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Brief Context (Confidential)</label>
-              <textarea id="enqNotes" rows="4" class="mt-1.5 w-full border border-rule bg-[#F8F7F3] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F1E36]" placeholder="Entity size, ERP stack, timeline, or board priorities..."></textarea>
+              <textarea id="enqNotes" rows="4" class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="Entity size, ERP stack, timeline, or board priorities..."></textarea>
             </div>
             <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.14em] font-medium cursor-pointer transition-colors">
               Prepare Confidential Brief
@@ -150,12 +149,12 @@
 
   </main>
 
-  <footer class="bg-[#F8F7F3] border-t border-rule py-10 text-xs text-muted">
+  <footer class="bg-[#FAF9F6] border-t border-rule py-10 text-xs text-muted">
     <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="flex items-start sm:items-center gap-4">
         <img src="/assets/media/ca-logo.svg" alt="Chartered Accountant ANZ" class="h-8 w-auto object-contain shrink-0" />
         <div class="leading-relaxed">
-          <p class="text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
+          <p class="font-mono-tabular text-[11px] text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
           <p class="text-[11px] text-muted mt-0.5">Liability limited by a scheme approved under Professional Standards Legislation.</p>
         </div>
       </div>

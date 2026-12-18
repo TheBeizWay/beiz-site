@@ -48,20 +48,19 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body class="antialiased selection:bg-slate-200 selection:text-slate-900">
-  <header class="sticky top-0 z-40 bg-[#F8F7F3]/95 backdrop-blur border-b border-rule">
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-rule">
     <div class="max-w-6xl mx-auto px-6 sm:px-8">
       <div class="flex items-center justify-between h-20">
         <a href="/" class="flex items-center gap-3 leading-tight">
           <img src="/assets/brand/beiz-mark.svg" alt="Beiz mark" class="h-8 w-8 object-contain" />
           <div>
-            <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
+            <span class="font-editorial text-lg sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
             <span class="text-[10px] uppercase tracking-[0.16em] text-muted block mt-0.5">Chartered Accountants &middot; Canberra</span>
           </div>
-          <img src="/assets/media/ca-logo.svg" alt="CA ANZ" class="hidden sm:block h-7 w-auto object-contain pl-3 ml-1 border-l border-rule" />
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
           <a href="/" class="hover:text-navy transition-colors">Home</a>
@@ -76,13 +75,13 @@
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-rule bg-[#F8F7F3] px-6 py-4 space-y-3 text-sm">
-      <a href="/" class="block text-muted hover:text-navy">Home</a>
-      <a href="/services/" class="block text-muted hover:text-navy">Services &amp; Managed Pods</a>
-      <a href="/lab/" class="block text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
-      <a href="/workshops/" class="block text-muted hover:text-navy">Executive Workshops</a>
-      <a href="/about/" class="block text-muted hover:text-navy">Principal &amp; Independence</a>
-      <a href="/contact/" class="block pt-2 text-navy font-medium">Book a Scoping Call &rarr;</a>
+    <div id="mobileMenu" aria-hidden="true" class="hidden md:hidden border-t border-rule bg-[#FAF9F6] px-6 py-3 divide-y divide-[#E2E5E9] text-sm">
+      <a href="/" class="block py-3 text-muted hover:text-navy">Home</a>
+      <a href="/services/" class="block py-3 text-muted hover:text-navy">Services &amp; Managed Pods</a>
+      <a href="/lab/" class="block py-3 text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
+      <a href="/workshops/" class="block py-3 text-muted hover:text-navy">Executive Workshops</a>
+      <a href="/about/" class="block py-3 text-muted hover:text-navy">Principal &amp; Independence</a>
+      <a href="/contact/" class="block py-3 text-accent font-semibold">Book a Scoping Call &rarr;</a>
     </div>
   </header>
 
@@ -112,11 +111,11 @@
     <section class="max-w-6xl mx-auto px-6 sm:px-8 py-14 grid grid-cols-1 md:grid-cols-2 gap-10">
       <div class="border-t border-rule pt-6">
         <h2 class="font-editorial text-2xl text-navy">Credentials &amp; Protection</h2>
-        <ul class="mt-4 space-y-3 text-sm text-muted leading-relaxed">
-          <li>&bull; <strong class="text-navy">Chartered Accountant (CA ANZ)</strong> holding a current Certificate of Public Practice (CPP).</li>
-          <li>&bull; <strong class="text-navy">Graduate, Australian Institute of Company Directors (GAICD)</strong>.</li>
-          <li>&bull; <strong class="text-navy">Entity:</strong> Beiz Data &amp; Accounting Pty Ltd (ABN 53 691 755 496 &middot; ACN 691 755 496), Canberra ACT.</li>
-          <li>&bull; <strong class="text-navy">Insurance:</strong> Chubb Elite III Miscellaneous Professional Indemnity including Cyber and Privacy Infringement Liability.</li>
+        <ul class="mt-4 space-y-3 text-sm text-muted leading-relaxed list-disc pl-5">
+          <li><strong class="text-navy">Chartered Accountant (CA ANZ)</strong> holding a current Certificate of Public Practice (CPP).</li>
+          <li><strong class="text-navy">Graduate, Australian Institute of Company Directors (GAICD)</strong>.</li>
+          <li><strong class="text-navy">Entity:</strong> Beiz Data &amp; Accounting Pty Ltd (ABN 53 691 755 496 &middot; ACN 691 755 496), Canberra ACT.</li>
+          <li><strong class="text-navy">Insurance:</strong> Chubb Elite III Miscellaneous Professional Indemnity including Cyber and Privacy Infringement Liability.</li>
         </ul>
       </div>
       <div class="border-t border-rule pt-6">
@@ -124,23 +123,23 @@
         <p class="text-sm text-muted leading-relaxed mt-4">
           To preserve complete independence and conflict-free advice, Beiz operates strictly within private-sector financial controls, executive reporting, data architecture, and AI governance. We explicitly do <strong>not</strong> provide:
         </p>
-        <ul class="mt-3 space-y-2 text-sm text-muted">
-          <li>&bull; Registered tax agent or BAS lodgement services</li>
-          <li>&bull; Statutory financial statement assurance engagements</li>
-          <li>&bull; AFSL-regulated financial product advice</li>
-          <li>&bull; Unattended bank payment execution or custody of client funds</li>
+        <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-5">
+          <li>Registered tax agent or BAS lodgement services</li>
+          <li>Statutory financial statement assurance engagements</li>
+          <li>AFSL-regulated financial product advice</li>
+          <li>Unattended bank payment execution or custody of client funds</li>
         </ul>
       </div>
     </section>
 
   </main>
 
-  <footer class="bg-[#F8F7F3] border-t border-rule py-10 text-xs text-muted">
+  <footer class="bg-[#FAF9F6] border-t border-rule py-10 text-xs text-muted">
     <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="flex items-start sm:items-center gap-4">
         <img src="/assets/media/ca-logo.svg" alt="Chartered Accountant ANZ" class="h-8 w-auto object-contain shrink-0" />
         <div class="leading-relaxed">
-          <p class="text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
+          <p class="font-mono-tabular text-[11px] text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
           <p class="text-[11px] text-muted mt-0.5">Liability limited by a scheme approved under Professional Standards Legislation.</p>
         </div>
       </div>

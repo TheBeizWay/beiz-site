@@ -48,20 +48,19 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site.css" />
 </head>
 <body class="antialiased selection:bg-slate-200 selection:text-slate-900">
-  <header class="sticky top-0 z-40 bg-[#F8F7F3]/95 backdrop-blur border-b border-rule">
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-rule">
     <div class="max-w-6xl mx-auto px-6 sm:px-8">
       <div class="flex items-center justify-between h-20">
         <a href="/" class="flex items-center gap-3 leading-tight">
           <img src="/assets/brand/beiz-mark.svg" alt="Beiz mark" class="h-8 w-8 object-contain" />
           <div>
-            <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
+            <span class="font-editorial text-lg sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
             <span class="text-[10px] uppercase tracking-[0.16em] text-muted block mt-0.5">Chartered Accountants &middot; Canberra</span>
           </div>
-          <img src="/assets/media/ca-logo.svg" alt="CA ANZ" class="hidden sm:block h-7 w-auto object-contain pl-3 ml-1 border-l border-rule" />
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
           <a href="/" class="hover:text-navy transition-colors">Home</a>
@@ -76,13 +75,13 @@
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden border-t border-rule bg-[#F8F7F3] px-6 py-4 space-y-3 text-sm">
-      <a href="/" class="block text-muted hover:text-navy">Home</a>
-      <a href="/services/" class="block text-muted hover:text-navy">Services &amp; Managed Pods</a>
-      <a href="/lab/" class="block text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
-      <a href="/workshops/" class="block text-muted hover:text-navy">Executive Workshops</a>
-      <a href="/about/" class="block text-muted hover:text-navy">Principal &amp; Independence</a>
-      <a href="/contact/" class="block pt-2 text-navy font-medium">Book a Scoping Call &rarr;</a>
+    <div id="mobileMenu" aria-hidden="true" class="hidden md:hidden border-t border-rule bg-[#FAF9F6] px-6 py-3 divide-y divide-[#E2E5E9] text-sm">
+      <a href="/" class="block py-3 text-muted hover:text-navy">Home</a>
+      <a href="/services/" class="block py-3 text-muted hover:text-navy">Services &amp; Managed Pods</a>
+      <a href="/lab/" class="block py-3 text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
+      <a href="/workshops/" class="block py-3 text-muted hover:text-navy">Executive Workshops</a>
+      <a href="/about/" class="block py-3 text-muted hover:text-navy">Principal &amp; Independence</a>
+      <a href="/contact/" class="block py-3 text-accent font-semibold">Book a Scoping Call &rarr;</a>
     </div>
   </header>
 
@@ -96,7 +95,7 @@
             Live Finance &amp; AI Control Simulator
           </h1>
           <p class="text-base text-muted leading-relaxed mt-4 max-w-2xl">
-            Select a real-world scenario below (or type your own sample text) to see how deterministic controls intercept payment fraud, shadow-AI data leaks, and Privacy Act APP 1.7 to 1.9 breaches locally in your browser.
+            Select a real-world scenario below (or type your own sample text) to see how deterministic controls intercept payment fraud, shadow-AI data leaks, and Privacy Act APP 1.7–1.9 breaches locally in your browser.
           </p>
         </div>
         <div class="border border-rule bg-paper-alt px-4 py-3 text-xs text-muted max-w-xs">
@@ -105,28 +104,31 @@
         </div>
       </div>
 
-      <div class="mt-8 bg-white border-2 border-[#0F1E36] p-6 sm:p-8">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-sim="bec" class="sim-tab sim-active px-3.5 py-2 text-xs uppercase tracking-[0.1em] font-medium border border-rule cursor-pointer">
-            1. BEC Invoice Fraud
+      <div class="mt-8 bg-white border-2 border-[#0F3D3E] p-6 sm:p-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2">
+          <button type="button" data-sim="bec" class="sim-tab sim-active font-mono-tabular min-h-[44px] text-left lg:text-center px-3.5 py-2.5 text-[11px] uppercase tracking-[0.1em] font-medium border border-rule cursor-pointer">
+            01 / ABA &amp; Xero BSB Watchdog
           </button>
-          <button type="button" data-sim="dlp" class="sim-tab px-3.5 py-2 text-xs uppercase tracking-[0.1em] font-medium border border-rule cursor-pointer">
-            2. Copilot / TFN Leak
+          <button type="button" data-sim="dlp" class="sim-tab font-mono-tabular min-h-[44px] text-left lg:text-center px-3.5 py-2.5 text-[11px] uppercase tracking-[0.1em] font-medium border border-rule cursor-pointer">
+            02 / Shadow AI &amp; TFN Interceptor
           </button>
-          <button type="button" data-sim="app" class="sim-tab px-3.5 py-2 text-xs uppercase tracking-[0.1em] font-medium border border-rule cursor-pointer">
-            3. APP 1.7 to 1.9 Trigger
+          <button type="button" data-sim="app" class="sim-tab font-mono-tabular min-h-[44px] text-left lg:text-center px-3.5 py-2.5 text-[11px] uppercase tracking-[0.1em] font-medium border border-rule cursor-pointer">
+            03 / APP 1.7–1.9 (Live Law)
+          </button>
+          <button type="button" data-sim="nhi" class="sim-tab font-mono-tabular min-h-[44px] text-left lg:text-center px-3.5 py-2.5 text-[11px] uppercase tracking-[0.1em] font-medium border border-rule cursor-pointer">
+            04 / NHI &amp; Copilot Permissions
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
           <div class="lg:col-span-6">
             <label for="simInput" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Sample Finance Email, Prompt, or Workflow Rule</label>
-            <textarea id="simInput" rows="5" class="mt-2 w-full border border-rule bg-[#F8F7F3] p-3.5 text-sm text-navy leading-relaxed focus:outline-none focus:border-[#0F1E36]"></textarea>
+            <textarea id="simInput" rows="5" class="mt-2 w-full border border-rule bg-[#FAF9F6] p-3.5 text-sm text-navy leading-relaxed focus:outline-none focus:border-[#0F3D3E]"></textarea>
             <button id="simRunBtn" type="button" class="mt-3 px-5 py-2.5 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.12em] font-medium cursor-pointer transition-colors">
               Run Deterministic Control Check
             </button>
           </div>
-          <div class="lg:col-span-6 flex flex-col justify-between bg-[#F8F7F3] border border-rule p-5">
+          <div class="lg:col-span-6 flex flex-col justify-between bg-[#FAF9F6] border border-rule p-5">
             <div>
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-rule">
                 <span class="text-xs uppercase tracking-[0.12em] font-semibold text-navy">Control Engine Verdict</span>
@@ -147,8 +149,8 @@
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-6 space-y-4 no-print">
-          <div class="border border-rule p-5 bg-[#F8F7F3]">
-            <p class="text-sm font-medium text-navy">1. Privacy Act APP 1.7 to 1.9 Automated Decision-Making</p>
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
+            <p class="text-sm font-medium text-navy">1. Privacy Act APP 1.7–1.9 Automated Decision-Making</p>
             <p class="text-xs text-muted mt-1">Have you documented and disclosed all automated systems affecting customers, credit, or staff?</p>
             <div class="flex gap-2 mt-3">
               <button type="button" data-q="q1" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">Not Yet</button>
@@ -157,7 +159,7 @@
             </div>
           </div>
 
-          <div class="border border-rule p-5 bg-[#F8F7F3]">
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
             <p class="text-sm font-medium text-navy">2. Microsoft Copilot and Shadow AI Guardrails</p>
             <p class="text-xs text-muted mt-1">Are technical DLP rules and written policies preventing financial data from entering public LLMs?</p>
             <div class="flex gap-2 mt-3">
@@ -167,7 +169,7 @@
             </div>
           </div>
 
-          <div class="border border-rule p-5 bg-[#F8F7F3]">
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
             <p class="text-sm font-medium text-navy">3. Supplier Masterfile and Payment Segregation</p>
             <p class="text-xs text-muted mt-1">Are bank-detail edits independently verified before any payment batch is released?</p>
             <div class="flex gap-2 mt-3">
@@ -177,17 +179,17 @@
             </div>
           </div>
 
-          <div class="border border-rule p-5 bg-[#F8F7F3]">
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
             <p class="text-sm font-medium text-navy">4. Month-End Close and Exception Trail</p>
             <p class="text-xs text-muted mt-1">Does your finance team close within 5 business days with a complete reconciliation working-paper trail?</p>
             <div class="flex gap-2 mt-3">
               <button type="button" data-q="q4" data-val="0" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">8+ Days</button>
-              <button type="button" data-q="q4" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">5 to 7 Days</button>
+              <button type="button" data-q="q4" data-val="1" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">5–7 Days</button>
               <button type="button" data-q="q4" data-val="2" class="diag-btn px-3 py-1.5 text-xs border border-rule cursor-pointer">&le; 4 Days</button>
             </div>
           </div>
 
-          <div class="border border-rule p-5 bg-[#F8F7F3]">
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
             <p class="text-sm font-medium text-navy">5. Offshore and Third-Party Governance (APP 8)</p>
             <p class="text-xs text-muted mt-1">Is external or offshore finance support governed by APP 8 accountability and onshore CA review?</p>
             <div class="flex gap-2 mt-3">
@@ -197,7 +199,7 @@
             </div>
           </div>
 
-          <div class="border border-rule p-5 bg-[#F8F7F3]">
+          <div class="border border-rule p-5 bg-[#FAF9F6]">
             <p class="text-sm font-medium text-navy">6. Board AI and Cyber Risk Reporting</p>
             <p class="text-xs text-muted mt-1">Does your board receive a quarterly AI and controls risk register plus incident playbook?</p>
             <div class="flex gap-2 mt-3">
@@ -208,7 +210,7 @@
           </div>
         </div>
 
-        <div id="boardBriefCard" class="lg:col-span-6 bg-white border-2 border-[#0F1E36] p-6 sm:p-8">
+        <div id="boardBriefCard" class="lg:col-span-6 bg-white border-2 border-[#0F3D3E] p-6 sm:p-8">
           <div class="flex items-start justify-between gap-4 border-b border-rule pb-4">
             <div>
               <p class="text-[10px] uppercase tracking-[0.16em] text-muted font-semibold">Beiz Data &amp; Accounting &middot; Executive Output</p>
@@ -231,7 +233,7 @@
           </div>
 
           <div class="mt-7 pt-5 border-t border-rule flex flex-wrap gap-3 no-print">
-            <button id="printBriefBtn" type="button" class="px-4 py-2.5 border border-[#0F1E36] text-navy hover:bg-paper-alt text-xs uppercase tracking-[0.12em] font-medium cursor-pointer transition-colors">
+            <button id="printBriefBtn" type="button" class="px-4 py-2.5 border border-[#0F3D3E] text-navy hover:bg-paper-alt text-xs uppercase tracking-[0.12em] font-medium cursor-pointer transition-colors">
               Print / Save PDF Brief
             </button>
             <button id="carryBriefBtn" type="button" class="px-4 py-2.5 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.12em] font-medium cursor-pointer transition-colors">
@@ -244,13 +246,13 @@
     </section>
 
     <section class="max-w-6xl mx-auto px-6 sm:px-8 py-12 no-print">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-rule bg-[#F8F7F3] p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-rule bg-[#FAF9F6] p-6">
         <div>
           <span class="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">Live Engineering Demo &middot; Zero Upload</span>
           <h3 class="font-editorial text-2xl text-navy mt-1">Bill Check for Xero, MYOB &amp; QuickBooks</h3>
           <p class="text-sm text-muted mt-1">Runs eight deterministic checks on bill exports locally inside your browser to flag duplicates and supplier anomalies.</p>
         </div>
-        <a href="https://beiz.com.au/bill-check/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 border border-[#0F1E36] text-navy hover:bg-paper-alt text-xs uppercase tracking-[0.12em] font-medium whitespace-nowrap self-start sm:self-auto">
+        <a href="https://beiz.com.au/bill-check/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 border border-[#0F3D3E] text-navy hover:bg-paper-alt text-xs uppercase tracking-[0.12em] font-medium whitespace-nowrap self-start sm:self-auto">
           Open Bill Check &rarr;
         </a>
       </div>
@@ -258,12 +260,12 @@
 
   </main>
 
-  <footer class="bg-[#F8F7F3] border-t border-rule py-10 text-xs text-muted">
+  <footer class="bg-[#FAF9F6] border-t border-rule py-10 text-xs text-muted">
     <div class="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="flex items-start sm:items-center gap-4">
         <img src="/assets/media/ca-logo.svg" alt="Chartered Accountant ANZ" class="h-8 w-auto object-contain shrink-0" />
         <div class="leading-relaxed">
-          <p class="text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
+          <p class="font-mono-tabular text-[11px] text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
           <p class="text-[11px] text-muted mt-0.5">Liability limited by a scheme approved under Professional Standards Legislation.</p>
         </div>
       </div>

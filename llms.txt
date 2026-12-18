@@ -10,5 +10,5 @@
 
 ## Core Commercial Services
 - [Services & Managed Pods](https://beiz.com.au/services/): Managed finance and controls pods, governed Copilot and workflow automation, CFO data architecture.
-- [Controls Lab & Live Simulator](https://beiz.com.au/lab/): Live client-side Finance & AI Control Simulator (BEC fraud, Copilot TFN/DLP leak, APP 1.7 to 1.9 trigger) and 60-second Board Risk Brief diagnostic.
-- [Executive Workshops](https://beiz.com.au/workshops/): Half-day board and partner briefings on AI governance, Privacy Act APP 1.7 to 1.9, and payment fraud prevention.
+- [Controls Lab & Live Simulator](https://beiz.com.au/lab/): Live client-side Finance & AI Control Simulator (BEC fraud, Copilot TFN/DLP leak, APP 1.7–1.9 trigger) and 60-second Board Risk Brief diagnostic.
+- [Executive Workshops](https://beiz.com.au/workshops/): Half-day board and partner briefings on AI governance, Privacy Act APP 1.7–1.9, and payment fraud prevention.

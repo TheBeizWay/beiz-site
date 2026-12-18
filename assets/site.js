@@ -9,6 +9,7 @@
     btn.addEventListener('click', function () {
       var isHidden = menu.classList.toggle('hidden');
       btn.setAttribute('aria-expanded', String(!isHidden));
+      menu.setAttribute('aria-hidden', String(isHidden));
       if (iconOpen && iconClose) {
         iconOpen.classList.toggle('hidden', !isHidden);
         iconClose.classList.toggle('hidden', isHidden);
@@ -19,16 +20,20 @@
   // 0. Live Finance & AI Control Simulator (/lab/)
   var simPresets = {
     bec: {
-      label: "Scenario 01: Supplier Invoice Redirection (BEC Fraud)",
-      text: "URGENT: Hi Finance, please update Apex Logistics Pty Ltd bank details effective immediately to BSB 062-998 Account 44819201 and release invoice #INV-8842 ($48,500) before 4pm today. Director approved by email."
+      label: "Scenario 01: Xero BSB-Change Blind Spot & Pre-ABA Hold",
+      text: "Xero contact edit detected: Apex Logistics Pty Ltd supplier bank details updated to BSB 062-998 Account 44819201 by AP user (Xero notified editor only). URGENT: release invoice #INV-8842 ($48,500) in today's 4pm ABA batch."
     },
     dlp: {
-      label: "Scenario 02: Copilot / Shadow AI Prompt Leakage",
+      label: "Scenario 02: Shadow AI / Read-Only DLP Containment",
       text: "Summarise this Q4 payroll variance and draft an email to the board: Staff member J. Smith (TFN 482 910 334), BSB 082-057 Acct 77319022, bonus $32,000. Paste full client debtor ledger attached below."
     },
     app: {
-      label: "Scenario 03: Privacy Act APP 1.7 to 1.9 Automated Decision",
-      text: "Deploy automated AI credit-scoring model to auto-decline loan applications and screen job candidates without manual review. Current website privacy policy was last updated in 2023."
+      label: "Scenario 03: Post-10 Dec 2026 APP 1.7–1.9 Enforcement Trigger",
+      text: "Use Excel credit-scoring macro and automated ERP/AI workflow to auto-decline trade credit and screen job candidates with light human sign-off. Website privacy policy has not been updated since 2023."
+    },
+    nhi: {
+      label: "Scenario 04: Non-Human Identity (NHI) & Copilot SharePoint Exposure",
+      text: "Enable Microsoft 365 Copilot and Power Automate connector with inherited All-Staff SharePoint read access across /Finance/Payroll-2026 and unrotated Xero API service account token (admin scope)."
     }
   };
 
@@ -47,7 +52,7 @@
       findings.push({
         level: "CRITICAL BLOCK",
         rule: "Payment & Supplier Masterfile Control",
-        detail: "Detected BSB/account change combined with payment release language. Automated payment blocked until independent callback verification against existing masterfile records."
+        detail: "Closes Xero's single-user bank-change notification gap. Detected BSB/account edit ahead of ABA batch upload: payment held and independent out-of-band director verification alert triggered before funds move."
       });
     }
 
@@ -58,24 +63,34 @@
       findings.push({
         level: "DLP REDACTION",
         rule: "Shadow AI & Privacy Data Loss Prevention",
-        detail: "Detected potential Australian Tax File Number (TFN), payroll, or bank account identifiers in an AI workflow. Blocked from external LLM ingestion; requires governed tenant DLP boundary."
+        detail: "Detected Australian Tax File Number (TFN), payroll, or bank identifiers headed for an external LLM. Blocked under read-only Copilot DLP boundary so production ERP and payroll data never leaves your governed tenant."
       });
     }
 
-    // Deterministic Rule 3: Privacy Act APP 1.7 to 1.9 Automated Decision-Making
+    // Deterministic Rule 3: Privacy Act APP 1.7–1.9 Automated Decision-Making
     var hasAdm = /(auto-decline|automated.*scoring|credit-scoring|screen.*candidates|without manual review|automated decision)/i.test(text);
     if (hasAdm) {
       findings.push({
         level: "REGULATORY HOLD",
-        rule: "Australian Privacy Act APP 1.7 to 1.9 (Commenced 10 Dec 2026)",
-        detail: "Automated decision-making affecting individuals detected without documented Privacy Policy disclosure or human-review escalation. Mandatory disclosure and register update required before go-live."
+        rule: "Australian Privacy Act APP 1.7–1.9 (Commenced 10 Dec 2026)",
+        detail: "Live law since 10 Dec 2026 (OAIC infringement notices up to 1,000 penalty units). Covers spreadsheets, ERP rules, and AI tools unless extensive human oversight applies. Immediate Automated Decision Register and Privacy Policy update required."
+      });
+    }
+
+    // Deterministic Rule 4: Non-Human Identity (NHI) & Over-Permissioned Copilot / SharePoint
+    var hasNhi = /(sharepoint|api token|service account|power automate|inherited.*access|admin scope|all-staff.*payroll)/i.test(text);
+    if (hasNhi) {
+      findings.push({
+        level: "NHI / ACCESS HOLD",
+        rule: "ASD Essentials (15 Oct 2026) & Copilot Least-Privilege Control",
+        detail: "Detected over-permissioned service account, unrotated ERP API token, or inherited SharePoint finance/payroll access ahead of Copilot deployment. Remediate folder inheritance and enforce read-only scoped tokens before activation."
       });
     }
 
     if (findings.length === 0) {
       statusBadge.textContent = "NO CRITICAL TRIGGERS DETECTED";
       statusBadge.className = "px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] font-semibold bg-[#F0FDF4] text-[#166534] border border-[#BBF7D0]";
-      outBox.innerHTML = '<p class="text-sm text-muted">No deterministic BEC fraud, TFN/DLP leakage, or APP 1.7 to 1.9 triggers detected in the current text. Try selecting one of the three real-world scenarios above or editing the text to include a BSB, TFN, or automated decision rule.</p>';
+      outBox.innerHTML = '<p class="text-sm text-muted">No deterministic BEC fraud, TFN/DLP leakage, or APP 1.7–1.9 triggers detected in the current text. Try selecting one of the three real-world scenarios above or editing the text to include a BSB, TFN, or automated decision rule.</p>';
       return;
     }
 
@@ -85,7 +100,7 @@
     outBox.innerHTML = findings.map(function (f) {
       return '<div class="border-l-2 border-[#991B1B] bg-[#FEF2F2]/60 p-4">' +
         '<p class="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#991B1B]">' + f.level + ' &middot; ' + f.rule + '</p>' +
-        '<p class="text-sm text-[#161C24] mt-1 leading-relaxed">' + f.detail + '</p>' +
+        '<p class="text-sm text-[#14171A] mt-1 leading-relaxed">' + f.detail + '</p>' +
         '</div>';
     }).join("");
   }
@@ -124,11 +139,11 @@
     },
     governance: {
       stage: "Stage 02. Access and APP 8 Governance Layer",
-      title: "Privacy Act APP 8 and APP 1.7 to 1.9 Guardrails",
+      title: "Privacy Act APP 8 and APP 1.7–1.9 Guardrails",
       objective: "Ensure cross-border specialist support and automated workflows meet Australian Privacy Act obligations.",
       control: "Documented APP 8 cross-border accountability, encrypted workspace controls, and deterministic validation rules before any AI-assisted summarisation.",
       never: "No client PII or bank files pasted into public AI models, and no undocumented black-box scoring.",
-      evidence: "Maintained AI and Data Flow Register aligned to APP 1.7 to 1.9 (commenced 10 December 2026) and APP 8 clauses."
+      evidence: "Maintained AI and Data Flow Register aligned to APP 1.7–1.9 (commenced 10 December 2026) and APP 8 clauses."
     },
     pod: {
       stage: "Stage 03. Dedicated Specialist Execution Pod",
@@ -175,17 +190,17 @@
   var profiles = {
     growth: {
       inhouseRole: "Senior Finance Systems and Controls Manager",
-      inhouseCost: "$205k to $235k per year (base, super, recruitment, on-costs)",
-      inhouseLag: "12 to 16 weeks to recruit and onboard",
+      inhouseCost: "$270k–$340k per year (CFO / Finance Systems lead incl. super, payroll tax &amp; recruitment)",
+      inhouseLag: "12–16 weeks to recruit and onboard",
       inhouseRisk: "Single-person dependency; still requires external AI and Privacy counsel",
       podDeploy: "Operational within 14 days under Principal CA and GAICD oversight",
-      podOutcome: "Target close cut to 3 to 4 business days with APP 1.7 to 1.9 readiness",
+      podOutcome: "Target 3–4 day close, Payday Super clearing checks, and post-10 Dec APP 1.7–1.9 readiness",
       podContinuity: "Specialist pod continuity and Principal accountability, scoped privately"
     },
     group: {
       inhouseRole: "Group Financial Controller plus Systems Analyst (2 FTE)",
-      inhouseCost: "$340k to $390k per year combined fully loaded cost",
-      inhouseLag: "16 to 20 weeks across two specialist hires",
+      inhouseCost: "$360k–$420k+ per year combined fully loaded cost (incl. super &amp; payroll tax)",
+      inhouseLag: "16–20 weeks across two specialist hires",
       inhouseRisk: "Fragmented intercompany spreadsheets and ungoverned Copilot rollout",
       podDeploy: "Phased 30-60-90 day consolidation and control architecture",
       podOutcome: "Unified multi-entity board pack with automated supplier and bank controls",
@@ -193,8 +208,8 @@
     },
     firm: {
       inhouseRole: "Internal AI Automation Lead plus Practice Operations Manager",
-      inhouseCost: "$190k to $225k per year fully loaded",
-      inhouseLag: "10 to 14 weeks; scarce hybrid CA and technology talent",
+      inhouseCost: "$190k–$225k per year fully loaded",
+      inhouseLag: "10–14 weeks; scarce hybrid CA and technology talent",
       inhouseRisk: "Partners exposed to unregulated AI usage and client data leakage",
       podDeploy: "Immediate practice diagnostic, partner workshop, and workflow build",
       podOutcome: "Governed AI workflows, client-side QA tools, and APP 8 pod controls",
@@ -232,7 +247,7 @@
 
   // 3. Private Controls Lab Diagnostic (/lab/)
   var diagQuestions = [
-    { id: "q1", label: "APP 1.7 to 1.9 Automated Decision-Making", gap: "No documented Privacy Policy disclosure or register for automated decisions affecting individuals (commenced 10 Dec 2026)." },
+    { id: "q1", label: "APP 1.7–1.9 Automated Decision-Making", gap: "No documented Privacy Policy disclosure or register for automated decisions affecting individuals (commenced 10 Dec 2026)." },
     { id: "q2", label: "Copilot and Shadow AI Data Controls", gap: "Staff can paste client, payroll, or financial records into ungoverned AI tools without DLP or policy guardrails." },
     { id: "q3", label: "Payment and Supplier Masterfile Segregation", gap: "Same user or unverified workflow can alter supplier bank details and prepare payment batches." },
     { id: "q4", label: "Month-End Close and Exception Trail", gap: "Month-end reconciliations exceed 5 business days or rely on undocumented manual spreadsheets." },
@@ -267,7 +282,7 @@
 
     if (pct < 45) {
       tierEl.textContent = "Material Board Exposure";
-      summaryEl.textContent = "Your current environment carries unmitigated exposure across Privacy Act APP 1.7 to 1.9, AI data handling, or financial control segregation. Recommend a 14-day Controls Diagnostic before scaling automation.";
+      summaryEl.textContent = "Your current environment carries unmitigated exposure across Privacy Act APP 1.7–1.9, AI data handling, or financial control segregation. Recommend a 14-day Controls Diagnostic before scaling automation.";
     } else if (pct < 80) {
       tierEl.textContent = "Transitional Governance";
       summaryEl.textContent = "Foundational processes exist, but manual bottlenecks and partial AI or APP 8 guardrails leave leadership exposed under regulatory inquiry. Recommend a 30-60-90 day remediation sprint.";
@@ -285,7 +300,7 @@
     } else {
       gaps.forEach(function (g) {
         var li = document.createElement('li');
-        li.className = "text-sm leading-relaxed border-l-2 border-[#0F1E36] pl-3";
+        li.className = "text-sm leading-relaxed border-l-2 border-[#0F3D3E] pl-3";
         li.innerHTML = '<span class="text-[11px] uppercase tracking-[0.12em] font-semibold text-navy">' + g.severity + ' &middot; ' + g.label + '</span><span class="block text-muted mt-0.5">' + g.text + '</span>';
         gapsList.appendChild(li);
       });
@@ -294,9 +309,9 @@
     if (roadmapEl) {
       var topGap = gaps.length > 0 ? gaps[0].label : "Quarterly Assurance";
       roadmapEl.innerHTML =
-        '<li><strong>Days 1 to 30:</strong> Lock down ' + topGap + ', establish least-privilege ERP and AI boundaries, and document APP 1.7 to 1.9 and APP 8 registers.</li>' +
-        '<li><strong>Days 31 to 60:</strong> Deploy standardised close checklists, automated reconciliation checks, and Principal-reviewed exception logs.</li>' +
-        '<li><strong>Days 61 to 90:</strong> Transition to steady-state Managed Pod reporting with quarterly board governance briefings.</li>';
+        '<li><strong>Days 1–30:</strong> Lock down ' + topGap + ', establish least-privilege ERP and AI boundaries, and document APP 1.7–1.9 and APP 8 registers.</li>' +
+        '<li><strong>Days 31–60:</strong> Deploy standardised close checklists, automated reconciliation checks, and Principal-reviewed exception logs.</li>' +
+        '<li><strong>Days 61–90:</strong> Transition to steady-state Managed Pod reporting with quarterly board governance briefings.</li>';
     }
 
     var briefText = "Controls Readiness: " + pct + "% (" + tierEl.textContent + ")\nPriority Areas:\n" +
