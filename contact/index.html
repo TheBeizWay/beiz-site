@@ -30,10 +30,11 @@
         <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
           <a href="/" class="hover:text-navy transition-colors">Home</a>
           <a href="/services/" class="hover:text-navy transition-colors">Services</a>
-          <a href="/lab/" class="hover:text-navy transition-colors">Controls Lab</a>
+          <a href="/cyber/" class="hover:text-navy transition-colors">Cyber</a>
+          <a href="/lab/" class="hover:text-navy transition-colors">Safety Test</a>
           <a href="/workshops/" class="hover:text-navy transition-colors">Workshops</a>
           <a href="/about/" class="hover:text-navy transition-colors">Principal</a>
-          <a href="/contact/" class="px-4 py-2 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.12em] font-semibold transition-colors">Enquire</a>
+          <a href="/contact/" class="btn-tactile px-4 py-2 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.12em] font-semibold">Contact</a>
         </nav>
         <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden p-2 text-navy hover:bg-stone-200/60">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /><path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -42,11 +43,12 @@
     </div>
     <div id="mobileMenu" aria-hidden="true" class="hidden md:hidden border-t border-rule bg-[#FAF9F6] px-5 py-3 divide-y divide-[#E2E5E9] text-sm">
       <a href="/" class="block py-3 text-muted hover:text-navy">Home</a>
-      <a href="/services/" class="block py-3 text-muted hover:text-navy">Services &amp; Managed Pods</a>
-      <a href="/lab/" class="block py-3 text-muted hover:text-navy">Controls Lab &amp; Live Simulator</a>
-      <a href="/workshops/" class="block py-3 text-muted hover:text-navy">Executive Workshops</a>
-      <a href="/about/" class="block py-3 text-muted hover:text-navy">Principal &amp; Independence</a>
-      <a href="/contact/" class="block py-3 text-accent font-semibold">Book a Scoping Call &rarr;</a>
+      <a href="/services/" class="block py-3 text-muted hover:text-navy">Services</a>
+      <a href="/cyber/" class="block py-3 text-muted hover:text-navy">Financial Cyber</a>
+      <a href="/lab/" class="block py-3 text-muted hover:text-navy">10-Second Safety Test</a>
+      <a href="/workshops/" class="block py-3 text-muted hover:text-navy">Workshops</a>
+      <a href="/about/" class="block py-3 text-muted hover:text-navy">Principal</a>
+      <a href="/contact/" class="block py-3 text-accent font-semibold">Book a Free 20-Min Chat &rarr;</a>
     </div>
   </header>
 
@@ -62,7 +64,7 @@
           </p>
           <div class="mt-8 pt-6 border-t border-rule space-y-3 text-sm">
             <p><span class="text-muted">Principal:</span> <strong class="text-navy">Purav Mehta CA, GAICD</strong></p>
-            <p><span class="text-muted">Direct Email:</span> <a href="mailto:purav.mehta90@gmail.com" class="text-navy underline">purav.mehta90@gmail.com</a></p>
+            <p><span class="text-muted">Direct Email:</span> <a href="mailto:hello@beiz.com.au" class="text-navy underline">hello@beiz.com.au</a></p>
             <p><span class="text-muted">Telephone:</span> <a href="tel:+61433029542" class="text-navy">0433 029 542</a></p>
             <p><span class="text-muted">Location:</span> Canberra, ACT (advising clients Australia-wide)</p>
           </div>
@@ -73,21 +75,21 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="enqName" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Full Name</label>
-                <input id="enqName" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="e.g. Mark Henderson" />
+                <input id="enqName" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="Your full name" />
               </div>
               <div>
                 <label for="enqRole" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Role / Title</label>
-                <input id="enqRole" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="e.g. CEO / CFO / Managing Partner" />
+                <input id="enqRole" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="Your role or title" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="enqOrg" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Organisation</label>
-                <input id="enqOrg" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="Company or Practice Name" />
+                <input id="enqOrg" type="text" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="Your organisation" />
               </div>
               <div>
                 <label for="enqEmail" class="block text-xs uppercase tracking-[0.12em] font-semibold text-navy">Work Email</label>
-                <input id="enqEmail" type="email" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="name@company.com.au" />
+                <input id="enqEmail" type="email" required class="mt-1.5 w-full border border-rule bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0F3D3E]" placeholder="Your work email" />
               </div>
             </div>
             <div>
@@ -115,17 +117,19 @@
   </main>
 
   <footer class="bg-[#FAF9F6] border-t border-rule py-10 text-xs text-muted">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="flex items-start sm:items-center gap-4">
-        <img src="/assets/media/ca-logo.svg" alt="Chartered Accountant ANZ" class="h-8 w-auto object-contain shrink-0" />
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-start gap-4">
+        <img src="/assets/media/ca-logo.svg" alt="Chartered Accountants Australia and New Zealand" class="h-8 w-auto object-contain shrink-0 mt-0.5" />
         <div class="leading-relaxed">
           <p class="font-mono-tabular text-[11px] text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
           <p class="text-[11px] text-muted mt-0.5">Liability limited by a scheme approved under Professional Standards Legislation.</p>
+          <p class="text-[10px] text-muted mt-0.5">Chartered Accountants Australia and New Zealand (CA ANZ) is a registered trade mark.</p>
         </div>
       </div>
-      <div class="flex flex-wrap gap-6">
+      <div class="flex flex-wrap gap-5">
         <a href="/services/" class="hover:text-navy transition-colors">Services</a>
-        <a href="/lab/" class="hover:text-navy transition-colors">Controls Lab</a>
+        <a href="/cyber/" class="hover:text-navy transition-colors">Cyber</a>
+        <a href="/privacy/" class="hover:text-navy transition-colors">Privacy Policy</a>
         <a href="https://www.linkedin.com/in/puravmehtaca/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">LinkedIn</a>
       </div>
     </div>

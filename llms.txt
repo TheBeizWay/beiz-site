@@ -1,9 +1,10 @@
 # Beiz Data & Accounting Pty Ltd (beiz.com.au)
-> Native-AI Chartered Accounting firm in Canberra. Xero and n8n integrated, cyber-secure controls for Privacy Act APP 1.7–1.9, Xero BSB blind spots, Payday Super reconciliations, ASD Essentials (15 Oct 2026), and read-only Copilot guardrails.
+> AI-native Chartered Accounting firm in Canberra delivering faster month-end closes, payment scam controls, safe AI governance, and financial cybersecurity for Australian businesses and boards.
 
 ## Principal & Entity
 - Entity: Beiz Data & Accounting Pty Ltd (ABN 53 691 755 496, ACN 691 755 496)
 - Principal: Purav Mehta CA (CA ANZ with Certificate of Public Practice), GAICD
 - Liability: Liability limited by a scheme approved under Professional Standards Legislation.
-- Insurance: Chubb Elite III Miscellaneous Professional Indemnity including Cyber and Privacy Infringement Liability
-- Contact: purav.mehta90@gmail.com | +61 433 029 542 | https://www.linkedin.com/in/puravmehtaca/
+- Trade Mark: Chartered Accountants Australia and New Zealand (CA ANZ) is a registered trade mark.
+- Contact: hello@beiz.com.au | +61 433 029 542 | https://www.linkedin.com/in/puravmehtaca/
+- Privacy Policy: https://beiz.com.au/privacy/

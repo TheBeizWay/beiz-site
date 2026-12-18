@@ -93,7 +93,7 @@
       ],
       "parameters": {
         "sendTo": "={{ $('Website Enquiry Webhook').item.json.body.email }}",
-        "ccList": "purav.mehta90@gmail.com",
+        "ccList": "hello@beiz.com.au",
         "subject": "Following up on your Beiz Data & Accounting enquiry",
         "message": "Hi,\n\nJust a quick automated check-in as 48 hours have passed since your enquiry about {{ $('Website Enquiry Webhook').item.json.body.topic }}. I have copied Purav directly so we can get your 20-minute scoping call locked in.\n\nReply directly to this email or call 0433 029 542.\n\nBeiz Data & Accounting Pty Ltd | ABN 53 691 755 496\nLiability limited by a scheme approved under Professional Standards Legislation."
       }
