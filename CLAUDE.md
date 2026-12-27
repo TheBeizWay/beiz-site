@@ -2,6 +2,13 @@
 
 Read this before changing anything in this repo. It describes the site as it is, the facts it may state, and how to change it without breaking it. If a request conflicts with this file, say so before building.
 
+## Update, 27 Dec 2026 (Purav: "Keep 18 Dec version", "Yes, fix them")
+
+- The site is the version Purav uploaded on 18 Dec 2026 (home, services, about, contact, privacy, cyber, lab, workshops, 404, assets/site.css, assets/site.js). It has no public fees. **Everything below this section describes the older November build and no longer matches the live site.**
+- Do NOT run `src/ledger/build.py`: it would overwrite the 18 Dec pages and bring the November pages back.
+- The 12 November pages left over from the old build now redirect: kits, prices, cash-data-check, compliance-sprint, continuity, how-we-work and faq to /services/; workbench, bill-check and supplier-statement-check to /lab/; aml-ctf-accounting-firms to /cyber/; insights to /. The kits are no longer sold on the site.
+- Wording fixed on the 18 Dec pages: no "scammers cannot touch your bank runs" or "never leaks private data"; "sign-off" became "review" (CA review, not assurance); ASD Essentials is "released 15 October 2026" with no mandatory start date; Tranche 2 (1 July 2026) and APP 1.7–1.9 (10 December 2026) are written as in force.
+
 ## Update, 22 Nov 2026 (Purav: "make the site look more professional", then "commit and deploy, yes to all")
 
 - Hero: headline "Your systems and your ledger disagree every month. We fix one workflow, at a fixed price." A fixed line under the role-switched lede: "Exception review $1,500–$2,500. Built in Xero, MYOB or your ERP. Led by a Chartered Accountant." (`.hfix`; the role tabs rewrite only `#lede`).
