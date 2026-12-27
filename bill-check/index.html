@@ -1,1 +1,110 @@
-<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="https://beiz.com.au/lab/"><meta http-equiv="refresh" content="0; url=/lab/"></head><body><p>This page has moved to <a href="/lab/">https://beiz.com.au/lab/</a>.</p></body></html>
+<!DOCTYPE html>
+<html lang="en-AU" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Bill Check | Beiz Data &amp; Accounting</title>
+  <link rel="canonical" href="https://beiz.com.au/bill-check/" />
+  <meta name="description" content="Check a bills export from Xero, MYOB or QuickBooks for duplicates, changed bank details and split bills. Runs in your browser; nothing is uploaded." />
+  <meta property="og:title" content="Free Bill Check | Beiz Data &amp; Accounting" />
+  <meta property="og:description" content="Check a bills export from Xero, MYOB or QuickBooks for duplicates, changed bank details and split bills. Runs in your browser; nothing is uploaded." />
+  <meta property="og:image" content="https://beiz.com.au/assets/og-card.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/billcheck.css?v=1" />
+</head>
+<body class="antialiased selection:bg-[#0F3D3E]/15 selection:text-[#14171A]">
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur border-b border-rule">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-18 sm:h-20 py-3">
+        <a href="/" class="flex items-center gap-3 leading-tight">
+          <img src="/assets/brand/beiz-mark.svg" alt="Beiz mark" class="h-8 w-8 object-contain" />
+          <div>
+            <span class="font-editorial text-lg sm:text-2xl font-medium tracking-tight text-navy block">Beiz Data &amp; Accounting</span>
+            <span class="font-mono-tabular text-[10px] uppercase tracking-[0.16em] text-muted block mt-0.5">Chartered Accountants &middot; Canberra</span>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
+          <a href="/" class="hover:text-navy transition-colors">Home</a>
+          <a href="/services/" class="hover:text-navy transition-colors">Services</a>
+          <a href="/cyber/" class="hover:text-navy transition-colors">Cyber</a>
+          <a href="/lab/" class="nav-active">Safety Test</a>
+          <a href="/workshops/" class="hover:text-navy transition-colors">Workshops</a>
+          <a href="/about/" class="hover:text-navy transition-colors">Principal</a>
+          <a href="/contact/" class="btn-tactile px-4 py-2 bg-navy hover:bg-navy-deep text-white text-xs uppercase tracking-[0.12em] font-semibold">Contact</a>
+        </nav>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" class="md:hidden p-2 text-navy hover:bg-stone-200/60">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path id="menuIconOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" /><path id="menuIconClose" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" aria-hidden="true" class="hidden md:hidden border-t border-rule bg-[#FAF9F6] px-5 py-3 divide-y divide-[#E2E5E9] text-sm">
+      <a href="/" class="block py-3 text-muted hover:text-navy">Home</a>
+      <a href="/services/" class="block py-3 text-muted hover:text-navy">Services</a>
+      <a href="/cyber/" class="block py-3 text-muted hover:text-navy">Financial Cyber</a>
+      <a href="/lab/" class="block py-3 text-muted hover:text-navy">10-Second Safety Test</a>
+      <a href="/workshops/" class="block py-3 text-muted hover:text-navy">Workshops</a>
+      <a href="/about/" class="block py-3 text-muted hover:text-navy">Principal</a>
+      <a href="/contact/" class="block py-3 text-muted hover:text-navy">Contact</a>
+      <a href="https://calendar.app.google/cNdbhY7JLJxroVfA8" target="_blank" rel="noopener" class="block py-3 text-accent font-semibold">Book a Free 20-Min Chat &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-10">
+      <p class="text-[11px] uppercase tracking-[0.16em] text-accent font-semibold">Free tool &middot; Runs on your device</p>
+      <h1 class="font-editorial text-4xl sm:text-5xl text-navy mt-4 leading-[1.08]">Free bill check</h1>
+      <p class="text-base text-muted leading-relaxed mt-4 max-w-3xl">Find bills that may be about to be paid twice, or a supplier whose bank details just changed, before the payment run. Use a bills export from Xero, MYOB or QuickBooks saved as CSV. Your file isn't uploaded, stored or sent to us.</p>
+      <div class="bck" id="bc">
+<div class="bck-in">
+<label class="bck-drop" id="bcDrop"><input type="file" id="bcFile" accept=".csv,.txt,.tsv,text/csv"><b>Drop your bills CSV here</b><span>or click to choose a file</span><span class="bck-dfmt">Dates should be DD/MM/YYYY. You'll see how they're read and confirm before any check runs.</span></label>
+<div class="bck-side">
+<button type="button" class="btn" id="bcSample">Try it with sample data</button>
+<p class="fine">Six months of bills from a made-up building company, with a few problems planted. <a href="/data/sample-bills.csv" download>Download the sample file</a> to see the format.</p>
+<label class="bck-lim">Your approval limit ($)<input id="bcLimit" type="number" value="5000" min="1" step="100" inputmode="decimal"></label>
+</div></div>
+<p class="bck-status" id="bcStatus" aria-live="polite"></p>
+<div id="bcMap"></div>
+<div id="bcOut" aria-live="polite"></div>
+<div class="bcnext" id="bcNext" hidden><p><b>Want someone to go through these flags with you?</b> A 20-minute call with a Chartered Accountant, free. Your file stays on your device; bring the flags, not the export.</p><a class="btn" href="https://calendar.app.google/cNdbhY7JLJxroVfA8" target="_blank" rel="noopener">Book a 20-minute walk-through</a></div>
+</div>
+    </section>
+    <section class="bg-paper-alt border-t border-rule py-12">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div><h2 class="font-editorial text-2xl text-navy">What it checks</h2><ul class="mt-5 space-y-2 text-sm text-muted list-disc pl-5"><li>Possible duplicate bills: same supplier, same amount, within 14 days, including an updated invoice sent after the original</li><li>The same invoice number used twice by one supplier</li><li>A supplier's bank details changing</li><li>Bills that look split to stay under your approval limit</li><li>Bills just under your approval limit</li><li>A large first bill from a supplier first seen in your file</li><li>Payments made on a weekend</li><li>ABNs missing or failing the check-digit test</li></ul></div>
+        <div><h2 class="font-editorial text-2xl text-navy">Getting the file</h2>
+          <p class="text-sm text-muted leading-relaxed mt-5">Open the bills list in your accounting software, pick a date range and export it as CSV. It needs a supplier, an amount and a date. Invoice numbers, payment dates, bank details and ABNs make it sharper.</p>
+          <h2 class="font-editorial text-2xl text-navy mt-8">Limits</h2>
+          <p class="text-sm text-muted leading-relaxed mt-5">It's eight quick checks, not an audit. A flag is a prompt for a person to look, and many have an innocent explanation. This is general information, not tax, legal or accounting advice. Beiz isn't affiliated with Xero, MYOB or QuickBooks.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#FAF9F6] border-t border-rule py-10 text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-start gap-4">
+        <img src="/assets/media/ca-logo.svg" alt="Chartered Accountants Australia and New Zealand" class="h-8 w-auto object-contain shrink-0 mt-0.5" />
+        <div class="leading-relaxed">
+          <p class="font-mono-tabular text-[11px] text-navy font-medium">&copy; Beiz Data &amp; Accounting Pty Ltd &middot; ABN 53 691 755 496 &middot; ACN 691 755 496 &middot; Canberra, ACT</p>
+          <p class="text-[11px] text-muted mt-0.5">Liability limited by a scheme approved under Professional Standards Legislation.</p>
+          <p class="text-[10px] text-muted mt-0.5">Chartered Accountants Australia and New Zealand (CA ANZ) is a registered trade mark.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-5">
+        <a href="/services/" class="hover:text-navy transition-colors">Services</a>
+        <a href="/cyber/" class="hover:text-navy transition-colors">Cyber</a>
+        <a href="/privacy/" class="hover:text-navy transition-colors">Privacy Policy</a>
+        <a href="https://www.linkedin.com/in/puravmehtaca/" target="_blank" rel="noopener noreferrer" class="hover:text-navy transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js?v=20261227"></script>
+  <script src="../assets/billcheck.js?v=20261227" defer></script>
+</body>
+</html>
