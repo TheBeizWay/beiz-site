@@ -180,7 +180,7 @@
       title: "The Automated Engine for a 4-Day Close",
       desc: "We design and build your Xero, n8n, and Power BI close workflows, Payday Super exception checks, and approval boundaries so your internal team or bookkeeper closes cleanly in 4 days without daily firefighting.",
       lines: [
-        '<p><span class="text-accent font-semibold">[BOOKS]</span> Month-end closed in 4 days with Principal CA sign-off</p>',
+        '<p><span class="text-accent font-semibold">[BOOKS]</span> Month-end closed in 4 days with Principal CA review</p>',
         '<p><span class="text-accent font-semibold">[PRIVACY]</span> APP 1.7–1.9 Automated Decision Register kept current</p>',
         '<p><span class="text-accent font-semibold">[REPLY]</span> Direct Principal response within 2 business days</p>'
       ]
