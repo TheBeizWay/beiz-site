@@ -200,8 +200,8 @@
     }
     h += `<div class="bck-act"><button type="button" class="btn" id="bcCsv"${r.F.length ? "" : " disabled"}>Download the findings (CSV)</button><button type="button" class="btn ghost" id="bcClear">Clear everything</button></div>`;
     h += `<div class="bck-next"><h3>${risk ? `${aud0(risk)} in this file could have been paid twice. Want these checks on every bill, before it's paid?` : r.F.length ? "Want these checks on every bill, before it's paid?" : "Want the checks these eight can't do?"}</h3>
-      <p>The two-week cash &amp; data check goes further, from your full exports: unbilled work, margin leaks and manual bottlenecks, with the records behind each finding. A fixed fee, credited if you go ahead. Or set up a financial controller agent that runs these checks on every bill and holds anything odd for you.</p>
-      <div class="hz-ctas"><a class="btn primary" href="/contact/?topic=Two-week%20cash%20%26%20data%20check#form">Ask about the check</a><a class="btn ghost" href="/contact/?topic=Discovery%20call#form">Book a 20-minute fit check</a><a class="btn ghost" href="/services/ai-readiness-sprint/">About the agent</a></div></div>`;
+      <p>We can build checks like these into your own systems, so anything odd is held for a person. Bring the flags to a free 20-minute call; keep the file on your device.</p>
+      <div class="hz-ctas"><a class="btn primary" href="https://calendar.app.google/cNdbhY7JLJxroVfA8" target="_blank" rel="noopener">Book a 20-minute call</a></div></div>`;
     out.innerHTML = h;
     $("#bcFmt").onclick = () => { confirmed = false; go(); };
     $("#bcCsv").onclick = () => {
