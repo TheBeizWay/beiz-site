@@ -6,8 +6,16 @@ Read this before changing anything in this repo. It describes the site as it is,
 
 - The site is the version Purav uploaded on 18 Dec 2026 (home, services, about, contact, privacy, cyber, lab, workshops, 404, assets/site.css, assets/site.js). It has no public fees. **Everything below this section describes the older November build and no longer matches the live site.**
 - Do NOT run `src/ledger/build.py`: it would overwrite the 18 Dec pages and bring the November pages back.
-- The 12 November pages left over from the old build now redirect: kits, prices, cash-data-check, compliance-sprint, continuity, how-we-work and faq to /services/; workbench, bill-check and supplier-statement-check to /lab/; aml-ctf-accounting-firms to /cyber/; insights to /. The kits are no longer sold on the site.
+- The 12 November pages left over from the old build now redirect: kits, prices, cash-data-check, compliance-sprint, continuity, how-we-work and faq to /services/; workbench to /lab/; supplier-statement-check to /bill-check/; aml-ctf-accounting-firms to /cyber/; insights to /. The kits are no longer sold on the site.
 - Wording fixed on the 18 Dec pages: no "scammers cannot touch your bank runs" or "never leaks private data"; "sign-off" became "review" (CA review, not assurance); ASD Essentials is "released 15 October 2026" with no mandatory start date; Tranche 2 (1 July 2026) and APP 1.7–1.9 (10 December 2026) are written as in force.
+
+## Update, 27 Dec 2026, evening (Purav: "publish all the fixes")
+
+- /bill-check/ is live again, in the 18 Dec design (`assets/billcheck.css`, `assets/billcheck.js`). /lab/ links to it.
+- The panels on /services/ and the diagnostic and scenario tabs on /lab/ work again (`assets/site.js`). Don't replace site.js without keeping them. Hire-cost figures without a source were left out.
+- The old Apps Script form receiver returns 404 (deployment gone). Forms open an email draft and say so. To send directly: redeploy `src/apps-script/Code.gs`, test it, set BEIZ_WEBHOOK_URL in site.js, and change the button labels.
+- "Book" buttons open https://calendar.app.google/cNdbhY7JLJxroVfA8.
+- 4-day close and 14-day set-up are targets, not promises. Alerts flag a payment; they don't pause it.
 
 ## Update, 22 Nov 2026 (Purav: "make the site look more professional", then "commit and deploy, yes to all")
 
